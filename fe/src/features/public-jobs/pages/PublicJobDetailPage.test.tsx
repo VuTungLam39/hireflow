@@ -165,4 +165,22 @@ describe('PublicJobDetailPage', () => {
     expect(screen.getByText('Nhập số điện thoại')).toBeInTheDocument()
     expect(screen.queryByText('Email không hợp lệ')).not.toBeInTheDocument()
   })
+
+  // UI-26
+  it('ties the CV and consent errors to their controls', async () => {
+    open(db.jobs.find((j) => j.status === 'OPEN')!.id)
+    fireEvent.click(await screen.findByRole('button', { name: 'Nộp hồ sơ' }))
+    await screen.findByText('Nhập email')
+
+    const cv = document.getElementById('apply-cv')!
+    const consent = screen.getByRole('checkbox')
+    for (const control of [cv, consent]) {
+      expect(control).toHaveAttribute('aria-invalid', 'true')
+      expect(control).toHaveAccessibleDescription()
+    }
+    expect(screen.getByRole('button', { name: 'chọn từ máy' })).toHaveAttribute(
+      'aria-describedby',
+      'apply-cv-error',
+    )
+  })
 })

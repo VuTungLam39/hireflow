@@ -144,6 +144,8 @@ export function HrUploadDialog({
             <input
               type="checkbox"
               className="accent-brand mt-0.5 size-4"
+              aria-invalid={!!errors.consentConfirmed || undefined}
+              aria-describedby={errors.consentConfirmed ? 'upload-consent-error' : undefined}
               {...register('consentConfirmed')}
             />
             <span>
@@ -160,7 +162,7 @@ export function HrUploadDialog({
             </span>
           </label>
           {errors.consentConfirmed && (
-            <p role="alert" className="text-bad text-sm">
+            <p id="upload-consent-error" role="alert" className="text-bad text-sm">
               {errors.consentConfirmed.message}
             </p>
           )}

@@ -62,7 +62,7 @@ export function RatingScale({
               checked={value === undefined ? undefined : value === n}
               onChange={() => onChange?.(n)}
               aria-label={labels?.[n - 1] ? `${n} · ${labels[n - 1]}` : undefined}
-              className="absolute inset-0 cursor-pointer appearance-none focus-visible:outline-none"
+              className="absolute inset-0 cursor-pointer appearance-none focus-visible:outline-hidden"
             />
             {n}
           </label>

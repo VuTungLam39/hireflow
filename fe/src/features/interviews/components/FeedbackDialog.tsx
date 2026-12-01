@@ -134,7 +134,7 @@ export function FeedbackDialog({
                   value={r}
                   checked={recommendation === r}
                   onChange={() => setRecommendation(r)}
-                  className="absolute inset-0 cursor-pointer appearance-none focus-visible:outline-none"
+                  className="absolute inset-0 cursor-pointer appearance-none focus-visible:outline-hidden"
                 />
                 {RECOMMENDATION[r].label}
               </label>

@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils'
 import { PortalContainer } from '@/components/ui/portal-container'
 
 const bodyClass =
-  'min-h-0 flex-1 overflow-y-auto px-5 py-5 [--sticky-top:0px] focus-visible:outline-none sm:px-6'
+  'min-h-0 flex-1 overflow-y-auto px-5 py-5 [--sticky-top:0px] focus-visible:-outline-offset-2 sm:px-6'
 
 interface DetailTab<T extends string> {
   id: T

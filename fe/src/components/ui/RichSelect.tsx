@@ -63,7 +63,7 @@ export function RichSelect({
               <RS.Item
                 key={o.value}
                 value={o.value}
-                className="text-ui-fg-2 data-highlighted:bg-ui-sunken data-highlighted:text-ui-fg rounded-inset flex cursor-default items-start gap-2.5 px-2.5 py-2 text-sm outline-none select-none [&_svg]:size-4"
+                className="text-ui-fg-2 data-highlighted:bg-ui-sunken data-highlighted:text-ui-fg rounded-inset flex cursor-default items-start gap-2.5 px-2.5 py-2 text-sm outline-hidden select-none [&_svg]:size-4"
               >
                 {o.icon && <span className="mt-0.5 shrink-0">{o.icon}</span>}
                 <span className="min-w-0 flex-1">
