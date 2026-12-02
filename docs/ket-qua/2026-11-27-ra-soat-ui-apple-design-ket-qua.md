@@ -233,13 +233,25 @@ Test thêm 3 (UI-22, UI-23, UI-24); cả 3 trượt trên code cũ. FE vitest 37
 | ID | Đã sửa | Ghi chú |
 |---|---|---|
 | UI-02 | Nút `active:scale-[0.97]` + `brightness-95` (trừ `link`, tắt scale khi giảm chuyển động); chip, mục menu, tab có `active:bg-sunken` | Dòng bảng chưa đổi |
-| UI-08 | `radio-keys.ts`: mũi tên di chuyển và chọn theo; `SegmentedControl`, `ChipGroup` có roving `tabIndex` | Test mới ở `ChipGroup.test.tsx` |
+| UI-08 | `radio-keys.ts`: mũi tên di chuyển và chọn theo; `SegmentedControl`, `ChipGroup`, `DensityToggle` (Mật độ bảng) có roving `tabIndex` | Test mới ở `ChipGroup.test.tsx`; đã bấm ArrowRight trên app ở 390 và 1440: Thoáng → Gọn |
 | UI-06 | `fieldBase` thêm `pointer-coarse:text-base` | Chỉ đo được cỡ chữ, hành vi iOS vẫn [Suy] |
 | UI-25 | Input tệp của `FileUploader` `tabIndex={-1}`; `ImagePicker` đã có sẵn | |
-| UI-27 | `EmptyState` có `role="status"` | [Suy] vùng chỉ mới gắn vào DOM có thể không được đọc; cần nghe thử bằng NVDA (§8, kịch bản 4) |
+| UI-27 | `lib/announce.ts`: vùng `aria-live="polite"` gắn sẵn trong `body`; `EmptyState` báo tiêu đề qua vùng này (bỏ `role="status"` ở khối mới gắn) | Đã kiểm trên app (dưới); chưa nghe bằng NVDA |
 | UI-16 | `type-title` weight 600 | |
 | UI-14 (phần skeleton) | Header skeleton `bg-surface h-10` khớp bảng thật | Hàng 52/40 và nền header so với DESIGN.md vẫn thuộc đợt D |
 
-**Chưa làm:** UI-09 (vùng chạm 44 px, đổi bố cục topbar, cần xem lại 390 và 1440), đợt C (UI-05, UI-10), đợt D (cần chủ dự án quyết định, BR-PROC-01).
+**Chưa làm:** UI-09 (vùng chạm 44 px, đổi bố cục topbar), đợt C (UI-05, UI-10), đợt D (cần chủ dự án quyết định, BR-PROC-01).
 
-Kiểm: typecheck, lint, format, build, `check:design`, `check:tokens`, `check:terms` đạt (đọc exit code); FE vitest 82 file, 378/378. Chưa chạy Playwright và ảnh baseline, chưa kiểm trên 390 px.
+### Kiểm lại ngày 02/12 (Playwright, 390 px, UI-27)
+
+**Môi trường:** Docker Desktop bật lại (Postgres, Redis, Mailpit, RustFS), BE build ở cổng 3000 trên bản sao DB `hf_e2e_0212` (tạo từ `ncc_intern`), LLM và embedding giả, kho tệp tạm. Không đụng production.
+
+- **Playwright** (chạy hai lần, lần hai sau khi thêm `DensityToggle` và `announce`): 20 đạt, 3 luồng ghi bỏ qua (F01, F02, F04), 1 trượt: `visual.spec` nhóm khách, CR-03 và CR-04 ở 390 px (1440 px đạt).
+  - Nguyên nhân là môi trường, có từ trước khi sửa: bản sao DB không có tệp logo công ty (ảnh vỡ) và số tin đang tuyển khác bản baseline (9 so với 11). CR-03 lệch 3721 px dù tôi trả `type-title` về 650.
+  - Riêng CR-04 có thêm khoảng 630 px lệch do `type-title` 650 → 600 (tiêu đề "Giới thiệu", "Vị trí đang tuyển"). Đây là thay đổi có chủ ý (UI-16).
+  - **Không cập nhật ảnh baseline**: chạy ở môi trường này sẽ ghi logo vỡ vào baseline. Cần chạy `e2e:update` ở môi trường có đủ logo và dữ liệu như baseline, rồi xem lại hai ảnh CR-03, CR-04 trước khi nhận.
+- **390 px (iPhone 13 giả lập, cảm ứng):** không tràn ngang ở `/jobs`, trang tin, `/applications`, `/manage/jobs`, `/candidates`, `/interviews`, `/users`. Mọi ô nhập có cỡ chữ 16 px. Nút "Ứng tuyển" cao 44 px, vùng chạm thêm `::after` 44 px. Ô tệp có `tabindex=-1`. Hai nút "Thoáng"/"Gọn" lúc đầu cùng `tabindex=0`, đã sửa. Nút tròn hình đảo ở góc phải dưới là nút TanStack Query Devtools (chỉ có khi chạy dev).
+- **UI-27:** trước khi sửa, khối rỗng được gắn mới vào trang cùng `role="status"`; vùng live gắn mới thường không được đọc. Sau khi sửa: vùng đọc có sẵn từ lúc tải trang, gõ từ khoá không khớp ở `/applications` thì chữ "Không có hồ sơ khớp bộ lọc" vào đúng vùng đó (cùng một node, đo ở 390 và 1440 px). Ở bản dev, StrictMode làm chữ được đặt hai lần; bản production chỉ một lần.
+  - **Còn [Suy]:** chưa nghe bằng NVDA hoặc VoiceOver. Khối rỗng nằm trong hộp thoại modal có thể không được đọc vì phần ngoài hộp thoại bị vô hiệu. Cần chạy kịch bản 4 và 6 ở §8.
+
+Kiểm: typecheck, lint, format, build, `check:design`, `check:tokens`, `check:terms`, `check:bundle` đạt (đọc exit code); FE vitest 83 file, 379/379 (thêm `EmptyState.test.tsx`; test AI chat và setup được chỉnh để loại vùng đọc toàn cục).
