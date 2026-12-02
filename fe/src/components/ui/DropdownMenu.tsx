@@ -23,7 +23,7 @@ interface DropdownMenuProps {
 }
 
 const itemClass =
-  'flex w-full cursor-default items-center gap-2.5 rounded-inset px-2.5 py-2 text-left text-sm text-ink-2 outline-none select-none data-highlighted:bg-sunken data-highlighted:text-ink data-disabled:text-ink-faint [&_svg]:size-4 [&_svg]:text-ink-muted'
+  'flex w-full cursor-default items-center gap-2.5 rounded-inset px-2.5 py-2 text-left text-sm text-ink-2 outline-hidden select-none data-highlighted:bg-sunken data-highlighted:text-ink data-disabled:text-ink-faint [&_svg]:size-4 [&_svg]:text-ink-muted'
 
 export function DropdownMenu({
   trigger,

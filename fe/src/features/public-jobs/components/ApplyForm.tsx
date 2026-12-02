@@ -124,6 +124,8 @@ export function ApplyForm({ jobId, onSuccess }: ApplyFormProps) {
           <input
             type="checkbox"
             className="accent-brand mt-[3px] size-4 shrink-0"
+            aria-invalid={!!errors.consent || undefined}
+            aria-describedby={errors.consent ? 'apply-consent-error' : undefined}
             {...register('consent')}
           />
           <span>
@@ -136,7 +138,7 @@ export function ApplyForm({ jobId, onSuccess }: ApplyFormProps) {
           </span>
         </label>
         {errors.consent && (
-          <p role="alert" className="text-bad type-label">
+          <p id="apply-consent-error" role="alert" className="text-bad type-label">
             {errors.consent.message}
           </p>
         )}

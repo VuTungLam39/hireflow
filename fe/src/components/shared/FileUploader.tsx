@@ -52,6 +52,7 @@ export function FileUploader({
   }
 
   const message = localError ?? error
+  const errorId = message ? `${id}-error` : undefined
 
   return (
     <div className="space-y-1.5">
@@ -115,6 +116,7 @@ export function FileUploader({
                 type="button"
                 disabled={disabled}
                 onClick={() => inputRef.current?.click()}
+                aria-describedby={errorId}
                 className="text-brand font-medium underline-offset-2 hover:underline disabled:opacity-50"
               >
                 chọn từ máy
@@ -133,6 +135,8 @@ export function FileUploader({
         type="file"
         accept={accept.join(',')}
         className="sr-only"
+        aria-invalid={!!message || undefined}
+        aria-describedby={errorId}
         disabled={disabled}
         onChange={(e) => {
           pick(e.target.files?.[0])
@@ -141,7 +145,7 @@ export function FileUploader({
       />
 
       {message && (
-        <p role="alert" className="text-bad text-[13px] leading-5">
+        <p id={errorId} role="alert" className="text-bad text-[13px] leading-5">
           {message}
         </p>
       )}

@@ -323,14 +323,14 @@ function ActivityTabs({
   return (
     <>
       <Tabs tabs={tabs} value={current} onChange={onTab} label="Hoạt động của hồ sơ">
-        <TabsPanel value="history" className="pt-5 focus-visible:outline-none">
+        <TabsPanel value="history" className="pt-5">
           <HistoryTimeline applicationId={app.id} />
         </TabsPanel>
-        <TabsPanel value="notes" className="pt-5 focus-visible:outline-none">
+        <TabsPanel value="notes" className="pt-5">
           <NotesPanel applicationId={app.id} />
         </TabsPanel>
         {!isInterviewer && (
-          <TabsPanel value="interviews" className="pt-5 focus-visible:outline-none">
+          <TabsPanel value="interviews" className="pt-5">
             <InterviewPanel
               applicationId={app.id}
               applicationStatus={app.status}

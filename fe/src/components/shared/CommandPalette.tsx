@@ -93,7 +93,7 @@ export function CommandPalette({
                   onQueryChange(next)
                 }}
                 placeholder={placeholder}
-                className="text-ink placeholder:text-ink-muted h-12 min-w-0 flex-1 bg-transparent text-[15px] outline-none"
+                className="text-ink placeholder:text-ink-muted h-12 min-w-0 flex-1 bg-transparent text-[15px] outline-hidden"
               />
               {loading && <Spinner className="text-ink-muted size-4" />}
               <Kbd>Esc</Kbd>

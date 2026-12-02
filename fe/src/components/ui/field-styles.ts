@@ -1,7 +1,7 @@
 import { cn } from '@/lib/utils'
 
 export const fieldBase =
-  'w-full rounded-ui border border-ui-border-strong bg-ui-surface text-sm text-ui-fg transition-[border-color,box-shadow] duration-150 placeholder:text-ui-muted hover:border-ui-border-hover focus:border-ui-primary focus:ring-3 focus:ring-ui-focus-soft focus:outline-none disabled:cursor-not-allowed disabled:bg-ui-sunken disabled:text-ui-muted disabled:hover:border-ui-border-strong'
+  'w-full rounded-ui border border-ui-border-strong bg-ui-surface text-sm text-ui-fg transition-[border-color,box-shadow] duration-150 placeholder:text-ui-muted hover:border-ui-border-hover focus:border-ui-primary focus:ring-3 focus:ring-ui-focus-soft focus:outline-hidden disabled:cursor-not-allowed disabled:bg-ui-sunken disabled:text-ui-muted disabled:hover:border-ui-border-strong'
 
 export const fieldInvalid =
   'border-ui-danger hover:border-ui-danger focus:border-ui-danger focus:ring-ui-danger-soft'

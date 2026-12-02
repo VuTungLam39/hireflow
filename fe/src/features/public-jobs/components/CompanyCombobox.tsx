@@ -52,7 +52,7 @@ export function CompanyCombobox({
           value={query}
           onValueChange={setQuery}
           placeholder="Gõ tên công ty…"
-          className="border-line-soft text-ink w-full border-b bg-transparent px-3 py-2.5 text-sm outline-none"
+          className="border-line-soft text-ink w-full border-b bg-transparent px-3 py-2.5 text-sm outline-hidden"
         />
         <Command.List className="max-h-72 overflow-y-auto p-1.5">
           <Command.Item value="__all" onSelect={() => pick(undefined)} className={itemClass}>
