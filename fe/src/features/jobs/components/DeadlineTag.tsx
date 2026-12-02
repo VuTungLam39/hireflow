@@ -21,7 +21,7 @@ export function DeadlineTag({
   if (!state) return null
   return (
     <span
-      className={cn('text-[13px] leading-5', TONE[state.tone], className)}
+      className={cn('text-small leading-5', TONE[state.tone], className)}
       title={`Hạn nộp ${formatDate(job.deadline)}`}
     >
       {!state.expired

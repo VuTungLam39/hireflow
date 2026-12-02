@@ -64,7 +64,7 @@ export function KpiStrip({
                       ? kpi.value.toLocaleString('vi-VN')
                       : kpi.value}
                   {kpi.suffix && kpi.value != null && (
-                    <span className="text-ink-muted ml-0.5 font-sans text-[13px] font-normal">
+                    <span className="text-ink-muted text-small ml-0.5 font-sans font-normal">
                       {kpi.suffix}
                     </span>
                   )}
@@ -72,11 +72,11 @@ export function KpiStrip({
               )}
             </dd>
             {!loading && kpi.value === 0 && kpi.zero ? (
-              <dd className="text-ink-muted mt-0.5 text-[13px]">{kpi.zero}</dd>
+              <dd className="text-ink-muted text-small mt-0.5">{kpi.zero}</dd>
             ) : (
               kpi.compare &&
               !loading && (
-                <dd className={cn('num mt-0.5 text-[13px]', toneClass[kpi.compareTone ?? 'muted'])}>
+                <dd className={cn('num text-small mt-0.5', toneClass[kpi.compareTone ?? 'muted'])}>
                   {kpi.compare}
                 </dd>
               )

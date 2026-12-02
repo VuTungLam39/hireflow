@@ -57,7 +57,7 @@ export default function PublicJobDetailPage() {
     <div className="space-y-8 pb-20 lg:pb-0">
       <Link
         to={paths.publicJobs}
-        className="type-caption hover:text-ink inline-flex items-center gap-1.5 transition-colors"
+        className="type-caption hover:text-ink touch-target inline-flex items-center gap-1.5 transition-colors"
       >
         <ArrowLeft className="size-4" />
         Tất cả vị trí
@@ -70,7 +70,7 @@ export default function PublicJobDetailPage() {
             {isError && job && (
               <StaleNotice updatedAt={dataUpdatedAt} onRetry={() => void refetch()} />
             )}
-            <p className="text-ink-2 text-[15px] leading-6">
+            <p className="text-ink-2 text-quote leading-6">
               <Link
                 to={links.publicCompany(job.company.slug)}
                 className="text-ink font-medium hover:underline"

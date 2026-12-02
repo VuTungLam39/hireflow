@@ -12,7 +12,7 @@ const palette = [
 const sizes = {
   xs: 'size-6 text-xs',
   sm: 'size-7 text-xs',
-  md: 'size-9 text-[13px]',
+  md: 'size-9 text-small',
   lg: 'size-12 text-base',
 } as const
 

@@ -32,7 +32,7 @@ function Today({ label, used, cap }: { label: string; used: number; cap: number 
           {' '}
           / <span className="num">{cap.toLocaleString('vi-VN')}</span>
         </span>
-        {full && <span className="text-[13px]"> · đã hết lượt</span>}
+        {full && <span className="text-small"> · đã hết lượt</span>}
       </dd>
     </div>
   )

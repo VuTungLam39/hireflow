@@ -8,7 +8,7 @@ export const fieldInvalid =
 
 export const chipClass = (active: boolean) =>
   cn(
-    'inline-flex h-8 items-center gap-1.5 rounded-sm border px-2.5 text-[13px] font-medium whitespace-nowrap transition-colors duration-150 active:bg-sunken',
+    'inline-flex h-8 items-center gap-1.5 rounded-sm border px-2.5 text-small font-medium whitespace-nowrap transition-colors duration-150 active:bg-sunken',
     active
       ? 'border-brand/25 bg-brand-soft text-brand'
       : 'border-line bg-surface text-ink-2 hover:border-ink-faint hover:text-ink',

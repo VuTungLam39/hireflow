@@ -25,7 +25,7 @@ export function Topbar() {
         <button
           type="button"
           aria-label="Mở menu"
-          className="text-ink-2 hover:bg-sunken -ml-1.5 rounded-sm p-2 min-[600px]:hidden"
+          className="text-ink-2 hover:bg-sunken touch-target -ml-1.5 rounded-sm p-2 min-[600px]:hidden"
           onClick={() => setSidebarOpen(true)}
         >
           <Menu className="size-5" />
@@ -81,7 +81,7 @@ export function Topbar() {
             type="button"
             aria-label={searchLabel}
             onClick={() => setCommandOpen(true)}
-            className="text-ink-2 hover:bg-sunken rounded-sm p-2 lg:hidden"
+            className="text-ink-2 hover:bg-sunken touch-target rounded-sm p-2 lg:hidden"
           >
             <Search className="size-5" />
           </button>

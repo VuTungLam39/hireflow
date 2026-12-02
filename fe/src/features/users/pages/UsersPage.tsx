@@ -235,7 +235,7 @@ function UserStatus({ user }: { user: User }) {
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 text-[13px] whitespace-nowrap',
+        'text-small inline-flex items-center gap-1.5 whitespace-nowrap',
         user.isActive ? 'text-ink-2' : 'text-bad font-medium',
       )}
     >
@@ -259,7 +259,7 @@ function UserMobileRow({ user: u, isSelf }: { user: User; isSelf: boolean }) {
           {isSelf && <span className="type-caption"> · bạn</span>}
         </p>
         <p className="type-caption break-all">{u.email}</p>
-        <p className="text-ink-2 mt-1 text-[13px]">
+        <p className="text-ink-2 text-small mt-1">
           {ROLE_LABELS[u.role]}
           {u.department && <span className="text-ink-muted"> · {u.department.name}</span>}
         </p>

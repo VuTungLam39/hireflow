@@ -52,6 +52,37 @@ describe('overlay motion', () => {
   })
 })
 
+// UI-10
+describe('overlay exit motion', () => {
+  it.each([
+    [
+      'Sheet',
+      <Sheet open onOpenChange={noop} title="S" detailHref="/x">
+        x
+      </Sheet>,
+      'data-[state=closed]:animate-slide-out-right',
+    ],
+    [
+      'NavSheet',
+      <NavSheet open onOpenChange={noop} title="N">
+        x
+      </NavSheet>,
+      'data-[state=closed]:animate-slide-out-left',
+    ],
+    [
+      'Dialog',
+      <Dialog open onClose={noop} title="T">
+        x
+      </Dialog>,
+      'data-[state=closed]:animate-fade-out',
+    ],
+  ])('%s: panel and overlay animate out', (_name, element, panelExit) => {
+    render(<MemoryRouter>{element}</MemoryRouter>)
+    expect(screen.getByRole('dialog').className).toContain(panelExit)
+    expect(overlay().className).toContain('data-[state=closed]:animate-fade-out')
+  })
+})
+
 // M-06
 describe('menu and popover grow from their trigger', () => {
   it('DropdownMenu', async () => {

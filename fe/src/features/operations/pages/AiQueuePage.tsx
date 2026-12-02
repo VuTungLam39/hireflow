@@ -50,7 +50,7 @@ export default function AiQueuePage() {
       cell: (i) => (
         <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5">
           <AiStatusBadge status={i.aiStatus} />
-          {i.stuck && <span className="text-warn text-[13px] font-medium">Kẹt quá 5 phút</span>}
+          {i.stuck && <span className="text-warn text-small font-medium">Kẹt quá 5 phút</span>}
         </div>
       ),
     },

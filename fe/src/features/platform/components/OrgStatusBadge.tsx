@@ -7,7 +7,7 @@ export function OrgStatusBadge({ status }: { status: OrganizationStatus }) {
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 text-[13px] font-medium whitespace-nowrap',
+        'text-small inline-flex items-center gap-1.5 font-medium whitespace-nowrap',
         s.text,
       )}
     >

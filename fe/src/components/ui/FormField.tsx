@@ -53,7 +53,7 @@ export function FormField({
       </label>
       {control}
       {error && (
-        <p id={errorId} role="alert" className="text-ui-danger text-[13px] leading-5">
+        <p id={errorId} role="alert" className="text-ui-danger text-small leading-5">
           {error}
         </p>
       )}

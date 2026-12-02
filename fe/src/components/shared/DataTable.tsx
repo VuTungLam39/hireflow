@@ -151,7 +151,7 @@ export function DataTable<T>({
     }
   }
 
-  const rowH = density === 'compact' ? 'h-10' : 'h-[52px]'
+  const rowH = density === 'compact' ? 'h-9' : 'h-11'
   const dataCols = columns.filter((c) => !c.isAction)
   const actionCols = columns.filter((c) => c.isAction)
   const cardCols = dataCols.filter((c) => !c.hideOnMobile)
@@ -404,7 +404,7 @@ export function DataTable<T>({
 }
 
 const thClass =
-  'border-line bg-surface type-overline sticky top-[var(--sticky-top,3.5rem)] z-10 h-10 border-b px-4 whitespace-nowrap first:rounded-tl-md first:pl-5 last:rounded-tr-md'
+  'border-line bg-sunken type-overline sticky top-[var(--sticky-top,3.5rem)] z-10 h-10 border-b px-4 whitespace-nowrap first:rounded-tl-md first:pl-5 last:rounded-tr-md'
 const priorityClass = {
   1: '',
   2: '@max-[719.98px]:hidden',
@@ -423,13 +423,13 @@ function TableSkeleton({ columns, density }: { columns: number; density: Density
       aria-busy
       aria-label="Đang tải"
     >
-      <div className="border-line bg-surface h-10 border-b" />
+      <div className="border-line bg-sunken h-10 border-b" />
       {Array.from({ length: 8 }, (_, row) => (
         <div
           key={row}
           className={cn(
             'border-line-soft flex items-center gap-6 border-b px-5 last:border-b-0',
-            density === 'compact' ? 'h-10' : 'h-[52px]',
+            density === 'compact' ? 'h-9' : 'h-11',
           )}
         >
           <div className="flex flex-[2] items-center gap-3">

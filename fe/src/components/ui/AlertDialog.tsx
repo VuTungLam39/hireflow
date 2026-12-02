@@ -96,7 +96,9 @@ export function AlertDialog({
   return (
     <RA.Root open={open} onOpenChange={(o) => !o && close()}>
       <RA.Portal container={container}>
-        <RA.Overlay className={`${overlayClass} animate-overlay-in`} />
+        <RA.Overlay
+          className={`${overlayClass} animate-overlay-in data-[state=closed]:animate-fade-out`}
+        />
         <RA.Content
           onCloseAutoFocus={focus.onCloseAutoFocus}
           onOpenAutoFocus={focus.onOpenAutoFocus}
@@ -128,7 +130,7 @@ export function AlertDialog({
                   ))}
                 </div>
                 {touched && codeMissing && (
-                  <p role="alert" className="text-ui-danger text-[13px]">
+                  <p role="alert" className="text-ui-danger text-small">
                     Chọn một lý do để tiếp tục
                   </p>
                 )}
@@ -166,7 +168,7 @@ export function AlertDialog({
               </FormField>
             )}
             {error && (
-              <p role="alert" className="text-ui-danger text-[13px] leading-5">
+              <p role="alert" className="text-ui-danger text-small leading-5">
                 {error}
               </p>
             )}

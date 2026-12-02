@@ -1,11 +1,12 @@
 import { Outlet } from 'react-router'
+import { useDocumentTheme } from '@/hooks/use-document-theme'
 import { BrandMark } from './BrandMark'
 
 function SampleCv() {
   const line = 'bg-line h-2 rounded-full'
   return (
     <figure aria-hidden className="relative w-full max-w-[380px] select-none">
-      <div className="bg-surface text-ink-2 relative rounded-sm px-8 pt-7 pb-8 text-[13px] leading-6">
+      <div className="bg-surface text-ink-2 text-small relative rounded-sm px-8 pt-7 pb-8 leading-6">
         <p className="text-ink font-display text-lg font-semibold tracking-[0.02em]">
           NGUYỄN MINH ANH
         </p>
@@ -45,8 +46,13 @@ function SampleCv() {
 }
 
 export function AuthLayout() {
+  // UI-05
+  useDocumentTheme('v2')
   return (
-    <div className="bg-canvas grid min-h-dvh lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
+    <div
+      data-theme="v2"
+      className="bg-canvas grid min-h-dvh lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]"
+    >
       <aside
         aria-label="Giới thiệu HireFlow"
         className="bg-rail text-rail-text relative hidden flex-col px-12 py-10 lg:flex xl:px-16"
@@ -55,7 +61,7 @@ export function AuthLayout() {
         <div className="my-auto max-w-[520px] space-y-10 py-12">
           <div className="space-y-4">
             <p className="type-display text-white">Mỗi quyết định tuyển dụng đều có căn cứ.</p>
-            <p className="text-rail-text max-w-md text-[15px] leading-[26px]">
+            <p className="text-rail-text text-quote max-w-md leading-[26px]">
               HireFlow đánh dấu đúng dòng trong CV chứng minh ứng viên khớp từng tiêu chí của tin,
               để bạn duyệt nhanh mà vẫn là người quyết định.
             </p>

@@ -255,3 +255,29 @@ Test thêm 3 (UI-22, UI-23, UI-24); cả 3 trượt trên code cũ. FE vitest 37
   - **Còn [Suy]:** chưa nghe bằng NVDA hoặc VoiceOver. Khối rỗng nằm trong hộp thoại modal có thể không được đọc vì phần ngoài hộp thoại bị vô hiệu. Cần chạy kịch bản 4 và 6 ở §8.
 
 Kiểm: typecheck, lint, format, build, `check:design`, `check:tokens`, `check:terms`, `check:bundle` đạt (đọc exit code); FE vitest 83 file, 379/379 (thêm `EmptyState.test.tsx`; test AI chat và setup được chỉnh để loại vùng đọc toàn cục).
+
+## 11. UI-09, đợt C, đợt D (02/12/2026)
+
+Nhánh `fix/ui-09-dot-c-dot-d` (tách từ `fix/ui-dot-b-con-lai`, merge sau #204 và nhánh đợt B). Quyết định của chủ dự án: UI-11 dùng serif; UI-14 sửa code theo DESIGN.md; UI-29 thanh cuộn mảnh trong lớp nổi; UI-12 hiện số trên chấm tiêu chí.
+
+| ID | Đã sửa | Kiểm trên app |
+|---|---|---|
+| UI-09 | Utility `touch-target` (chỉ khi `pointer: coarse`): vùng bấm ≥44 px bằng `::after`. Áp cho menu, tìm, chuông, tài khoản ở topbar; link đầu và chân trang công khai; "Tất cả vị trí"; "chọn từ máy"; link công ty. Ô nhập, ô chọn và tab cao 44 px khi cảm ứng | 390 px: hamburger và tài khoản trúng ở cả 4 hướng cách tâm 21 px. Tìm và chuông đứng sát nhau (cách 4 px) nên vùng 44 px chia đôi cho cả hai (mỗi nút còn ≥22 px mỗi phía, vẫn đạt WCAG 2.5.8) |
+| UI-05 | `AuthLayout` đặt theme v2; gỡ thẻ Google Fonts khỏi `index.html`; `--font-display` bỏ Bricolage | `/login`: `data-theme=v2`, chữ Be Vietnam Pro, nút xanh dương, 0 link googleapis |
+| UI-10 | `fade-out` (100 ms), `slide-out-right/left` (150 ms); Sheet trượt ra phải, NavSheet trượt ra trái, hộp thoại và nền mờ dần; giảm chuyển động chỉ mờ. Bảng lệnh vẫn không chuyển động | Menu điện thoại sau Esc còn tồn tại 40 ms và đang trượt (translateX −56 px rồi −254 px), mất sau ~100 ms |
+| UI-15 | Utility `type-*` dùng rem và line-height không đơn vị; `text-[13px]` thành `text-small`, `text-[15px]` thành `text-quote` (alias của token DESIGN.md); rail rộng `clamp(232px, 14.5rem, 320px)` | Cỡ chữ gốc 32 px: h1 56 px, không tràn ngang ở `/`. Rail cắt bớt nhãn dài ("Tin tuyển dụ…") |
+| UI-11 | `font-cv` cho nội dung CV (`CvSheet`), `font-quote` cho câu trích (danh sách tiêu chí, xem nhanh, so sánh, khớp lại, xếp hạng, trích dẫn Hỏi kho CV) | Câu trích hiện chữ serif trong hộp thoại hồ sơ |
+| UI-12 | Số 1…n trên chấm tiêu chí (`RequirementMarks`) và dưới từng đoạn thanh điểm (`ScoreMeter`), vẽ bằng `content: attr(data-n)` (không thêm chữ vào DOM, nên cây trợ năng và test chữ không đổi) | Xếp hạng: "●1 ●2 ○3"; hộp thoại hồ sơ: 1…5 dưới thanh điểm, khớp số tiêu chí |
+| UI-14 | Hàng 44/36 px, header nền `sunken` cao 40 px (đúng DESIGN.md); skeleton khớp | Header 40 px nền `rgb(243,238,227)`, hàng thoáng 44 px |
+| UI-17 | Một nguồn cỡ chữ: 68 chỗ `text-[13px]` và 4 chỗ `text-[15px]` dùng token | `check:design` đạt |
+| UI-29 | Vùng cuộn trong `dialog`, `alertdialog`, `menu`, `listbox`, popper có thanh cuộn mảnh (`scrollbar-width: thin`); trang chính vẫn ẩn | Menu bộ lọc "Tin": `scrollbar-width: thin`, nội dung dài hơn khung |
+
+**Chưa đạt như kỳ vọng:**
+- Hàng bảng gọn ở `/applications` đo được 41 px, không phải 36: ô hồ sơ có hai dòng chữ và ảnh đại diện nên nội dung quyết định chiều cao. Cần giảm `padding` hoặc bỏ dòng email ở chế độ gọn nếu muốn đúng 36 px.
+- Rail ở cỡ chữ 200 % cắt nhãn dài; chưa kiểm khối chân rail khi màn hình thấp.
+
+**Kiểm:** typecheck, lint, format, build, `check:design`, `check:tokens`, `check:terms`, `check:bundle` đạt (đọc exit code); FE vitest 83 file, 385/385 (thêm test thoát lớp nổi UI-10).
+
+**Playwright** (môi trường như §10): 18 đạt, 3 bỏ qua (luồng ghi), 3 trượt đều là `visual.spec` do thay đổi giao diện có chủ ý (bảng, `/login`, cỡ chữ rem, serif, số tiêu chí). Đã xem các ảnh hộp thoại hồ sơ, đăng nhập, danh sách 390 px: không vỡ bố cục. Đã chạy `--update-snapshots` và nhận 15 ảnh. **Không nhận:** CR-03, CR-04 ở 390 px (logo vỡ và số tin khác do môi trường, §10) và hai ảnh CR-12-platform-company (bảng "Lượt mỗi ngày" in ngày hiện tại, ảnh sẽ lệch mỗi ngày; cần cố định đồng hồ trong test). Ba nhóm ảnh này vẫn trượt cho tới khi chạy ở môi trường đúng dữ liệu.
+
+**Chưa kiểm:** NVDA/VoiceOver (UI-27, UI-12 vì số trên chấm là `aria-hidden`, tên đầy đủ vẫn ở `aria-label`), iPhone thật (UI-09, UI-06), Firefox và WebKit cho phần thanh cuộn mảnh và vùng bấm.

@@ -43,7 +43,7 @@ export function CvSheet({
         className="relative h-full overflow-y-auto px-6 py-8 sm:px-10 sm:py-10"
       >
         {header}
-        <div className="type-read mx-auto">
+        <div className="type-read font-cv mx-auto">
           {paragraphs.map((para, i) => {
             const nums = [...new Set(para.filter((t) => t.mark).map((t) => t.mark!.n))]
             if (para.length === 0) return <div key={i} className="h-3" aria-hidden />
