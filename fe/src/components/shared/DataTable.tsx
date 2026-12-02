@@ -423,7 +423,7 @@ function TableSkeleton({ columns, density }: { columns: number; density: Density
       aria-busy
       aria-label="Đang tải"
     >
-      <div className="border-line bg-sunken h-9 border-b" />
+      <div className="border-line bg-surface h-10 border-b" />
       {Array.from({ length: 8 }, (_, row) => (
         <div
           key={row}
