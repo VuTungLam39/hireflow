@@ -135,7 +135,7 @@ export default function JobsPage() {
           >
             {job.title}
           </Link>
-          <p className="type-caption truncate">
+          <p className="type-caption truncate group-data-[density=compact]/dt:hidden">
             {job.department.name} · {job.location}
           </p>
         </div>
@@ -147,7 +147,7 @@ export default function JobsPage() {
       priority: 2,
       hideOnMobile: true,
       cell: (job) => (
-        <div className="flex flex-col items-start gap-0.5">
+        <div className="flex flex-col items-start gap-0.5 group-data-[density=compact]/dt:flex-row group-data-[density=compact]/dt:items-center group-data-[density=compact]/dt:gap-2">
           <JobStatusBadge status={job.status} />
           <DeadlineTag job={job} />
         </div>

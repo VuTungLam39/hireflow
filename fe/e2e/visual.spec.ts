@@ -1,13 +1,14 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Locator, type Page } from '@playwright/test'
 import { login, open, overflowX, publicIds, VIEWPORTS } from './support'
 
 // P8 · D-11 · CR-01…CR-13
 const NOW = new Date('2026-11-26T10:00:00+07:00')
 
-type Routes = [string, string][]
+type Routes = [name: string, path: string, mask?: (page: Page) => Locator[]][]
 
+// mask: vùng có ngày do máy chủ tính (đồng hồ của trang không đổi được), ảnh để ô màu thay vì ngày hôm nay
 async function capture(page: Page, routes: Routes) {
-  for (const [name, path] of routes)
+  for (const [name, path, mask] of routes)
     for (const viewport of VIEWPORTS) {
       await page.setViewportSize(viewport)
       await open(page, path)
@@ -16,7 +17,9 @@ async function capture(page: Page, routes: Routes) {
       expect
         .soft(await overflowX(page), `${name} ${viewport.width}: tràn ngang`)
         .toBeLessThanOrEqual(0)
-      await expect.soft(page).toHaveScreenshot(`${name}-${viewport.width}.png`)
+      await expect
+        .soft(page)
+        .toHaveScreenshot(`${name}-${viewport.width}.png`, { mask: mask?.(page) })
     }
 }
 
@@ -62,6 +65,6 @@ test('Quản trị sàn: CR-12', async ({ page }) => {
   expect(company, 'seed thiếu công ty vi-may').toBeTruthy()
   await capture(page, [
     ['CR-12-platform-companies', '/platform/companies'],
-    ['CR-12-platform-company', `/platform/companies/${company!.id}`],
+    ['CR-12-platform-company', `/platform/companies/${company!.id}`, (p) => [p.getByRole('table')]],
   ])
 })

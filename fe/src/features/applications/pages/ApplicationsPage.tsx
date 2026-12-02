@@ -197,7 +197,9 @@ export default function ApplicationsPage() {
           <Avatar name={a.candidate.fullName} size="sm" />
           <div className="max-w-48 min-w-0">
             <p className="text-ink truncate font-medium">{a.candidate.fullName}</p>
-            <p className="type-caption truncate">{a.candidate.email}</p>
+            <p className="type-caption truncate group-data-[density=compact]/dt:hidden">
+              {a.candidate.email}
+            </p>
           </div>
         </div>
       ),
