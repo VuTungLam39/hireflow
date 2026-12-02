@@ -32,6 +32,9 @@ import { User } from '../src/modules/users/entities/user.entity.js';
 import { setupApp } from '../src/setup-app.js';
 import { ORG, withOrg } from './fixtures.js';
 
+// Issue #198: sản phẩm giới hạn 10 lượt extract mỗi phút (AI_LLM_PER_MINUTE) để giữ hạn mức LLM; lượt thứ 11 chờ hết phút nên test chờ quá 20 giây
+process.env.AI_LLM_PER_MINUTE = '1000';
+
 const DOCX = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
 const INVALID_MARKER = 'CV_GAY_LOI_SCHEMA';
 const BROKEN_JD = 'JD_LLM_SAP';
@@ -204,6 +207,18 @@ describe('AI pipeline (e2e, LLM giả)', () => {
     await ds.getRepository(Department).delete({ id: ids.dep });
     await ds.destroy();
   }, 30_000);
+
+  // Issue #198
+  it('processes a burst of 12 uploads in one minute without a CV stuck in PROCESSING', async () => {
+    for (let i = 0; i < 12; i++) {
+      const created = await upload(
+        ids.job,
+        `burst${i}-${run}@example.com`,
+        await makeDocx(SAMPLE_CV),
+      );
+      expect(await waitFor(created.id, settled)).toMatchObject({ aiStatus: AiStatus.Done });
+    }
+  }, 120_000);
 
   let first = '';
   const email = `cv-${run}@example.com`;
