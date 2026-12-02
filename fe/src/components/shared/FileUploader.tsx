@@ -135,6 +135,7 @@ export function FileUploader({
         type="file"
         accept={accept.join(',')}
         className="sr-only"
+        tabIndex={-1}
         aria-invalid={!!message || undefined}
         aria-describedby={errorId}
         disabled={disabled}

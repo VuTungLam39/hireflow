@@ -1,6 +1,7 @@
 import { Check, ChevronDown, Search, X } from 'lucide-react'
 import { useEffect, useRef, useState, type ButtonHTMLAttributes, type ReactNode } from 'react'
 import { Button, Input, Popover, menuItemClass } from '@/components/ui'
+import { radioGroupKeyDown } from '@/components/ui/radio-keys'
 import { cn } from '@/lib/utils'
 
 export interface ActiveFilter {
@@ -217,6 +218,7 @@ export function DensityToggle({
     <div
       role="radiogroup"
       aria-label="Mật độ bảng"
+      onKeyDown={radioGroupKeyDown}
       className="bg-sunken inline-flex rounded-sm p-0.5"
     >
       {(
@@ -231,6 +233,7 @@ export function DensityToggle({
           variant="quiet"
           role="radio"
           aria-checked={value === v}
+          tabIndex={value === v ? 0 : -1}
           onClick={() => onChange(v)}
           className={cn(
             'rounded-inset h-7 border px-2.5',

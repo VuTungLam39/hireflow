@@ -22,6 +22,7 @@ Element.prototype.releasePointerCapture ??= function () {}
 afterEach(() => {
   cleanup()
   localStorage.clear()
+  document.querySelector('[data-announcer]')?.replaceChildren()
 })
 
 // P8-8a

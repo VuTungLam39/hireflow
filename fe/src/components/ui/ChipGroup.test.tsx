@@ -55,3 +55,20 @@ describe('ChipGroup', () => {
     expect(screen.queryByRole('button', { name: /khác/ })).not.toBeInTheDocument()
   })
 })
+
+describe('UI-08 radiogroup', () => {
+  it('mũi tên chuyển focus và chọn; chỉ mục đang chọn nằm trong thứ tự Tab', () => {
+    render(<Harness />)
+    const all = screen.getByRole('radio', { name: /Tất cả/ })
+    const first = screen.getByRole('radio', { name: /Phòng 0/ })
+    expect(all).toHaveAttribute('tabindex', '0')
+    expect(first).toHaveAttribute('tabindex', '-1')
+    all.focus()
+    fireEvent.keyDown(all, { key: 'ArrowRight' })
+    expect(first).toHaveFocus()
+    expect(first).toHaveAttribute('aria-checked', 'true')
+    expect(first).toHaveAttribute('tabindex', '0')
+    fireEvent.keyDown(first, { key: 'ArrowLeft' })
+    expect(all).toHaveAttribute('aria-checked', 'true')
+  })
+})

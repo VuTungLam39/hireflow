@@ -2,6 +2,7 @@ import { ChevronDown } from 'lucide-react'
 import { useState } from 'react'
 import { cn } from '@/lib/utils'
 import { chipClass } from './field-styles'
+import { radioGroupKeyDown } from './radio-keys'
 import { Popover, menuItemClass } from './Popover'
 
 interface ChipOption<T extends string> {
@@ -49,11 +50,17 @@ export function ChipGroup<T extends string>({
   const hidden = options.filter((o) => !shown.includes(o))
 
   return (
-    <div role="radiogroup" aria-label={label} className="flex flex-wrap gap-1.5">
+    <div
+      role="radiogroup"
+      aria-label={label}
+      onKeyDown={radioGroupKeyDown}
+      className="flex flex-wrap gap-1.5"
+    >
       <button
         type="button"
         role="radio"
         aria-checked={value === undefined}
+        tabIndex={value === undefined ? 0 : -1}
         className={chipClass(value === undefined)}
         onClick={() => onChange(undefined)}
       >
@@ -66,6 +73,7 @@ export function ChipGroup<T extends string>({
           type="button"
           role="radio"
           aria-checked={value === opt.value}
+          tabIndex={value === opt.value ? 0 : -1}
           className={chipClass(value === opt.value)}
           onClick={() => onChange(value === opt.value ? undefined : opt.value)}
         >

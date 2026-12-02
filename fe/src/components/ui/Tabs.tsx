@@ -59,7 +59,7 @@ const itemClass = (active: boolean) =>
     'relative -mb-px flex h-10 shrink-0 items-center gap-1.5 border-b-2 text-sm whitespace-nowrap transition-colors duration-150',
     active
       ? 'border-brand text-ink font-semibold'
-      : 'text-ink-muted hover:text-ink border-transparent font-medium',
+      : 'text-ink-muted hover:text-ink active:text-ink border-transparent font-medium active:bg-sunken',
   )
 
 function TabLabel<T extends string>({ tab, active }: { tab: Tab<T>; active: boolean }) {
