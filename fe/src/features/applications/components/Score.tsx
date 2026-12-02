@@ -45,7 +45,7 @@ export function MatchIndicator({
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 text-[13px] leading-5 font-medium',
+        'text-small inline-flex items-center gap-1.5 leading-5 font-medium',
         isRejected ? 'text-bad' : LEVEL_STYLE[level].text,
         className,
       )}
@@ -76,8 +76,14 @@ export function RequirementMarks({
       title={summary}
       className={cn('inline-flex gap-1', className)}
     >
-      {requirements.map((r) => (
-        <MatchGlyph key={r.id} level={(matches[r.id] ?? 0) as MatchLevel} />
+      {requirements.map((r, i) => (
+        <span key={r.id} aria-hidden className="inline-flex items-center gap-px">
+          <MatchGlyph level={(matches[r.id] ?? 0) as MatchLevel} />
+          <span
+            data-n={i + 1}
+            className="num text-ink-muted text-xs leading-none after:content-[attr(data-n)]"
+          />
+        </span>
       ))}
     </span>
   )
@@ -103,7 +109,7 @@ export function ScoreMeter({
       <p className="flex items-baseline gap-1">
         <span className={cn('type-figure', compact && 'text-2xl leading-8')}>{score}</span>
         <span className="type-caption">/100</span>
-        <span className={cn('ml-2 text-[13px] font-medium', tone.text)}>{tone.label}</span>
+        <span className={cn('text-small ml-2 font-medium', tone.text)}>{tone.label}</span>
       </p>
       <div
         className="mt-2 flex h-2 gap-0.5"
@@ -124,6 +130,16 @@ export function ScoreMeter({
             />
           )
         })}
+      </div>
+      <div aria-hidden className="mt-0.5 flex gap-0.5">
+        {requirements.map((r, i) => (
+          <span
+            key={r.id}
+            style={{ flexGrow: r.weight / total }}
+            data-n={i + 1}
+            className="num text-ink-muted min-w-1 basis-0 text-center text-xs leading-4 after:content-[attr(data-n)]"
+          />
+        ))}
       </div>
     </div>
   )

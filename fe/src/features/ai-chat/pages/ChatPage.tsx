@@ -190,7 +190,7 @@ export default function ChatPage() {
           <div className="border-line bg-surface rounded-md border px-5 py-6">
             <p className="type-caption mb-3">Nguồn [{cited.index}]</p>
             <p className="type-overline mb-2">Đoạn trong CV</p>
-            <p className="type-read">
+            <p className="type-read font-quote">
               <span className="mark-evidence">{cited.source.excerpt}</span>
             </p>
           </div>

@@ -1,4 +1,5 @@
 import { cn } from '@/lib/utils'
+import { radioGroupKeyDown } from './radio-keys'
 
 interface Option<T extends string> {
   value: T
@@ -26,6 +27,7 @@ export function SegmentedControl<T extends string>({
     <div
       role="radiogroup"
       aria-label={label}
+      onKeyDown={radioGroupKeyDown}
       className={cn('bg-sunken inline-flex rounded-sm p-0.5', className)}
     >
       {options.map((opt) => {
@@ -36,10 +38,11 @@ export function SegmentedControl<T extends string>({
             type="button"
             role="radio"
             aria-checked={active}
+            tabIndex={active ? 0 : -1}
             onClick={() => onChange(opt.value)}
             className={cn(
               'rounded-inset border px-3 font-medium whitespace-nowrap transition-colors duration-150',
-              size === 'sm' ? 'h-7 text-[13px]' : 'h-8 text-sm',
+              size === 'sm' ? 'text-small h-7' : 'h-8 text-sm',
               active
                 ? 'border-line bg-surface text-ink'
                 : 'text-ink-muted hover:text-ink border-transparent',

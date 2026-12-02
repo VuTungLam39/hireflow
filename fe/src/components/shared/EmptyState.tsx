@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react'
+import { useEffect, type ReactNode } from 'react'
+import { announce } from '@/lib/announce'
 import { cn } from '@/lib/utils'
 
 interface EmptyStateProps {
@@ -11,6 +12,7 @@ interface EmptyStateProps {
 
 // App Screens 11: khối rỗng giữ khung, một câu lý do và một việc nên làm
 export function EmptyState({ title, description, action, className, compact }: EmptyStateProps) {
+  useEffect(() => announce(title), [title])
   return (
     <div
       className={cn(

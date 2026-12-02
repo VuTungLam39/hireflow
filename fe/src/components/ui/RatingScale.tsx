@@ -69,7 +69,7 @@ export function RatingScale({
         ))}
       </div>
       {error && (
-        <p id={errorId} className="text-ui-danger mt-1 text-[13px]">
+        <p id={errorId} className="text-ui-danger text-small mt-1">
           {error}
         </p>
       )}

@@ -174,7 +174,7 @@ export default function AuditLogPage() {
                 key={log.id}
                 className="grid gap-1 px-4 py-2.5 md:grid-cols-[9.5rem_12rem_1fr_9rem] md:items-start md:gap-4"
               >
-                <span className="num text-ink-2 text-[13px]">{formatDateTime(log.createdAt)}</span>
+                <span className="num text-ink-2 text-small">{formatDateTime(log.createdAt)}</span>
                 <span className="min-w-0">
                   <span className="text-ink block truncate font-medium">
                     {log.actor?.fullName ?? (log.actorId ? 'Người dùng đã xoá' : 'Hệ thống')}

@@ -7,7 +7,11 @@ interface InputProps extends Omit<ComponentProps<'input'>, 'size'> {
   size?: 'sm' | 'md' | 'lg'
 }
 
-const heights = { sm: 'h-8', md: 'h-9', lg: 'h-11' } as const
+const heights = {
+  sm: 'h-8 pointer-coarse:h-11',
+  md: 'h-9 pointer-coarse:h-11',
+  lg: 'h-11',
+} as const
 
 export function Input({ className, invalid, size = 'md', ...props }: InputProps) {
   return (

@@ -7,12 +7,12 @@ function Tally({ counts }: { counts: DebriefRecommendations }) {
   return (
     <ul className="flex flex-wrap gap-1.5" aria-label="Đề xuất tuyển">
       {RECOMMENDATION_ORDER.filter((r) => counts[r] > 0).map((r) => (
-        <li key={r} className="bg-sunken text-ink-2 rounded-full px-2 py-0.5 text-[13px]">
+        <li key={r} className="bg-sunken text-ink-2 text-small rounded-full px-2 py-0.5">
           {RECOMMENDATION[r].label} <span className="text-ink num font-semibold">{counts[r]}</span>
         </li>
       ))}
       {counts.NONE > 0 && (
-        <li className="bg-sunken text-ink-muted rounded-full px-2 py-0.5 text-[13px]">
+        <li className="bg-sunken text-ink-muted text-small rounded-full px-2 py-0.5">
           Không nêu đề xuất <span className="num font-semibold">{counts.NONE}</span>
         </li>
       )}

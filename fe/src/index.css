@@ -6,8 +6,12 @@
 
 /* Design Spec v1.0 – mục 3 */
 @theme {
+  --font-cv: var(--font-v2-document-body), Georgia, 'Times New Roman', serif;
+  --font-quote: var(--font-v2-evidence-quote), Georgia, 'Times New Roman', serif;
+  --text-small: var(--text-v2-overline);
+  --text-quote: var(--text-v2-evidence-quote);
   --font-sans: 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Bricolage Grotesque', 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif;
 
   /* 3.1 Giấy và mực */
   --color-canvas: #f7f6f2;
@@ -90,6 +94,9 @@
   --animate-slide-in-right: slide-in-right var(--duration-slow) cubic-bezier(0.2, 0, 0, 1) both;
   --animate-slide-in-left: slide-in-left var(--duration-slow) cubic-bezier(0.2, 0, 0, 1) both;
   --animate-slide-in-up: slide-in-up var(--duration-slow) cubic-bezier(0.2, 0, 0, 1) both;
+  --animate-fade-out: fade-out var(--duration-fast) cubic-bezier(0.2, 0, 0, 1) both;
+  --animate-slide-out-right: slide-out-right var(--duration-base) cubic-bezier(0.2, 0, 0, 1) both;
+  --animate-slide-out-left: slide-out-left var(--duration-base) cubic-bezier(0.2, 0, 0, 1) both;
   --animate-marker-focus: marker-focus 300ms cubic-bezier(0.2, 0, 0, 1) both;
   --animate-skeleton: skeleton 1.2s ease-in-out infinite;
   --animate-caret: caret 1s steps(2, start) infinite;
@@ -104,6 +111,21 @@
   @keyframes fade-in {
     from {
       opacity: 0;
+    }
+  }
+  @keyframes fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes slide-out-right {
+    to {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes slide-out-left {
+    to {
+      transform: translateX(-100%);
     }
   }
   @keyframes slide-in-right {
@@ -180,9 +202,46 @@
     display: none;
   }
 
+  /* UI-29: vùng cuộn trong lớp nổi giữ thanh cuộn mảnh để biết còn nội dung */
+  :is(
+    [role='dialog'],
+    [role='alertdialog'],
+    [role='menu'],
+    [role='listbox'],
+    [data-radix-popper-content-wrapper]
+  ),
+  :is(
+      [role='dialog'],
+      [role='alertdialog'],
+      [role='menu'],
+      [role='listbox'],
+      [data-radix-popper-content-wrapper]
+    )
+    * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-strong) transparent;
+  }
+  :is([role='dialog'], [role='alertdialog'], [role='menu'], [role='listbox'])::-webkit-scrollbar,
+  :is([role='dialog'], [role='alertdialog'], [role='menu'], [role='listbox']) *::-webkit-scrollbar {
+    display: block;
+    width: 8px;
+    height: 8px;
+  }
+  :is(
+    [role='dialog'],
+    [role='alertdialog'],
+    [role='menu'],
+    [role='listbox']
+  )::-webkit-scrollbar-thumb,
+  :is([role='dialog'], [role='alertdialog'], [role='menu'], [role='listbox'])
+    *::-webkit-scrollbar-thumb {
+    background: var(--color-line-strong);
+    border-radius: 4px;
+  }
+
   body {
     @apply bg-canvas text-ink-2 font-sans text-sm antialiased;
-    line-height: 22px;
+    line-height: 1.5714;
     font-synthesis: none;
     text-rendering: optimizeLegibility;
   }
@@ -263,6 +322,10 @@
     dialog[open]::backdrop {
       animation: fade-in var(--duration-fast) linear both !important;
     }
+    /* UI-10: lớp đang đóng chỉ mờ đi, không trượt */
+    [data-state='closed'][class*='animate-'] {
+      animation: fade-out var(--duration-fast) linear both !important;
+    }
     .animate-skeleton,
     .animate-progress,
     .animate-caret {
@@ -272,93 +335,109 @@
 }
 
 /* Thang chữ – 2 họ chữ: Bricolage Grotesque cho tiêu đề và con số, Be Vietnam Pro cho phần còn lại */
+/* UI-09: mở rộng vùng bấm lên ≥44 px với con trỏ thô mà không đổi bố cục */
+@utility touch-target {
+  @media (pointer: coarse) {
+    position: relative;
+    &::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: max(100%, 44px);
+      height: max(100%, 44px);
+      transform: translate(-50%, -50%);
+    }
+  }
+}
+
 @utility type-display {
   font-family: var(--font-display);
   font-size: var(--text-v2-hero-sm);
-  line-height: 38px;
+  line-height: 1.1875;
   font-weight: 700;
   letter-spacing: -0.025em;
   color: var(--color-ink);
   @media (width >= 64rem) {
     font-size: var(--text-v2-hero);
-    line-height: 52px;
+    line-height: 1.1818;
   }
 }
 @utility type-title {
   font-family: var(--font-display);
-  font-size: 24px;
-  line-height: 30px;
-  font-weight: 650;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--color-ink);
   @media (width >= 40rem) {
-    font-size: 28px;
-    line-height: 36px;
+    font-size: 1.75rem;
+    line-height: 1.2857;
   }
 }
 @utility type-heading {
   font-family: var(--font-display);
-  font-size: 20px;
-  line-height: 28px;
+  font-size: 1.25rem;
+  line-height: 1.4;
   font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--color-ink);
 }
 @utility type-subheading {
-  font-size: 14px;
-  line-height: 22px;
+  font-size: 0.875rem;
+  line-height: 1.5714;
   font-weight: 600;
   color: var(--color-ink);
 }
 @utility type-overline {
-  font-size: 12.5px;
-  line-height: 16px;
+  font-size: 0.78125rem;
+  line-height: 1.28;
   font-weight: 500;
   letter-spacing: 0;
   color: var(--color-ink-muted);
 }
 @utility type-body {
-  font-size: 14px;
-  line-height: 22px;
+  font-size: 0.875rem;
+  line-height: 1.5714;
   font-weight: 400;
   color: var(--color-ink-2);
 }
 @utility type-body-strong {
-  font-size: 14px;
-  line-height: 22px;
+  font-size: 0.875rem;
+  line-height: 1.5714;
   font-weight: 500;
   color: var(--color-ink);
 }
 @utility type-label {
-  font-size: 13px;
-  line-height: 20px;
+  font-size: 0.8125rem;
+  line-height: 1.5385;
   font-weight: 500;
   color: var(--color-ink-2);
 }
 @utility type-caption {
-  font-size: 13px;
-  line-height: 20px;
+  font-size: 0.8125rem;
+  line-height: 1.5385;
   font-weight: 400;
   color: var(--color-ink-muted);
 }
 @utility type-read {
-  font-size: 15px;
-  line-height: 26px;
+  font-size: 0.9375rem;
+  line-height: 1.7333;
   font-weight: 400;
   color: var(--color-ink-2);
   max-width: 72ch;
 }
 @utility type-read-lg {
-  font-size: 16px;
-  line-height: 28px;
+  font-size: 1rem;
+  line-height: 1.75;
   font-weight: 400;
   color: var(--color-ink-2);
   max-width: 68ch;
 }
 @utility type-figure {
   font-family: var(--font-display);
-  font-size: 28px;
-  line-height: 36px;
+  font-size: 1.75rem;
+  line-height: 1.2857;
   font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--color-ink);
@@ -366,8 +445,8 @@
 }
 @utility type-figure-sm {
   font-family: var(--font-display);
-  font-size: 24px;
-  line-height: 28px;
+  font-size: 1.5rem;
+  line-height: 1.1667;
   font-weight: 600;
   color: var(--color-ink);
   font-variant-numeric: tabular-nums lining-nums;
@@ -377,7 +456,7 @@
   font-variant-numeric: tabular-nums;
 }
 @utility type-code {
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 500;
   letter-spacing: 0.02em;
   font-variant-numeric: tabular-nums slashed-zero;

@@ -68,7 +68,7 @@ function JobMobileRow({ job }: { job: JobSummary }) {
           {job.department.name} · {job.location}
         </p>
         {job.status !== 'DRAFT' && (
-          <span className="num shrink-0 text-[13px]">
+          <span className="num text-small shrink-0">
             <span className={job.applicationCount ? 'text-ink font-semibold' : 'text-ink-muted'}>
               {job.applicationCount.toLocaleString('vi-VN')}
             </span>

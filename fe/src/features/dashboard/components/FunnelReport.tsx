@@ -126,7 +126,7 @@ export function FunnelReport({ jobId, since, headingLevel: Heading = 'h2' }: Fun
                         </td>
                         <td className="num py-2 text-right">
                           {n(s.reachedInterview)}
-                          <span className="text-ink-muted ml-1 text-[13px]">
+                          <span className="text-ink-muted text-small ml-1">
                             {s.cohort ? pct(s.reachedInterview / s.cohort) : ''}
                           </span>
                         </td>

@@ -142,7 +142,7 @@ export function InterviewPanel({
                   </div>
                   <span
                     className={cn(
-                      'text-[13px] font-medium',
+                      'text-small font-medium',
                       pending
                         ? PENDING_LABEL[pending].tone
                         : iv.status === 'COMPLETED'

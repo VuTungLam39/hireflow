@@ -275,7 +275,7 @@ export default function DashboardPage() {
           </h2>
           <Link
             to={`${paths.jobs}?status=OPEN`}
-            className="text-brand text-[13px] font-medium hover:underline"
+            className="text-brand text-small font-medium hover:underline"
           >
             {openJobs.length > JOB_LIMIT ? `Xem cả ${n(openJobs.length)} tin` : 'Tất cả tin'}
           </Link>

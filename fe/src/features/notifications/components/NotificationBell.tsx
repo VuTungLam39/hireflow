@@ -66,7 +66,7 @@ export function NotificationBell({ align = 'left' }: NotificationBellProps) {
           type="button"
           {...props}
           aria-label={unread ? `Thông báo, ${unread} chưa đọc` : 'Thông báo'}
-          className="text-ink-2 hover:bg-sunken hover:text-ink relative rounded-sm p-2 transition-colors"
+          className="text-ink-2 hover:bg-sunken hover:text-ink touch-target relative rounded-sm p-2 transition-colors"
         >
           <Bell className="size-5" />
           {unread > 0 && (
@@ -90,7 +90,7 @@ export function NotificationBell({ align = 'left' }: NotificationBellProps) {
         </Button>
       </div>
       {!connected && (
-        <p role="status" className="bg-warn-soft text-warn px-4 py-1.5 text-[13px]">
+        <p role="status" className="bg-warn-soft text-warn text-small px-4 py-1.5">
           Đang kết nối lại…
         </p>
       )}
@@ -103,9 +103,7 @@ export function NotificationBell({ align = 'left' }: NotificationBellProps) {
             <Skeleton className="h-4 w-2/3" />
           </div>
         ) : list.isError && !list.data ? (
-          <p className="text-bad p-4 text-[13px]">
-            Chưa tải được thông báo. Mở lại để thử lần nữa.
-          </p>
+          <p className="text-bad text-small p-4">Chưa tải được thông báo. Mở lại để thử lần nữa.</p>
         ) : items.length === 0 ? (
           <p className="type-body p-4">
             Không có gì mới. Thông báo về hồ sơ và lịch phỏng vấn sẽ hiện ở đây.

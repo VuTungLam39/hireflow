@@ -329,7 +329,7 @@ function RankingView({
             return (
               <span
                 key={id}
-                className="bg-sunken text-ink inline-flex items-center gap-1 rounded-sm py-0.5 pr-1 pl-2 text-[13px]"
+                className="bg-sunken text-ink text-small inline-flex items-center gap-1 rounded-sm py-0.5 pr-1 pl-2"
               >
                 {name}
                 <IconButton
@@ -394,7 +394,7 @@ function WeightBlock({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="type-heading">
           Trọng số{' '}
-          <span className="text-ink-muted text-[13px] font-normal">
+          <span className="text-ink-muted text-small font-normal">
             · 1 ít quan trọng, 3 rất quan trọng
           </span>
         </h2>
@@ -483,7 +483,7 @@ function WhyPanel({
               {detail.isPending
                 ? level > 0 && <Skeleton className="mt-1 h-4 w-4/5" />
                 : quote && (
-                    <p className="type-body mt-0.5 text-[13px]">
+                    <p className="type-body font-quote text-small mt-0.5">
                       “<span className="mark-evidence">{quote}</span>”
                     </p>
                   )}

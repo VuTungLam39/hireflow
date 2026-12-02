@@ -37,7 +37,7 @@ describe('Hỏi kho CV', () => {
     expect(answer).toHaveTextContent(/^Tìm thấy \d ứng viên phù hợp/)
     expect(answer).toHaveTextContent(/Bấm vào số trích dẫn để mở hồ sơ và xem đoạn CV gốc\.Nguồn/)
     expect(screen.getAllByRole('button', { name: /^Nguồn \d+:/ }).length).toBeGreaterThan(0)
-    expect(document.querySelector('[aria-live]')).toBeNull()
+    expect(document.querySelector('[aria-live]:not([data-announcer])')).toBeNull()
 
     // DL-16 · slice 12b: trích dẫn mở Sheet chỉ đọc, có "Mở chi tiết"
     fireEvent.click(screen.getAllByRole('button', { name: /^Nguồn \d+:/ })[0])

@@ -12,7 +12,7 @@ import { BrandMark } from './BrandMark'
 
 const navClass = ({ isActive }: { isActive: boolean }) =>
   cn(
-    'rounded-sm px-2 py-1.5 text-sm font-medium whitespace-nowrap transition-colors',
+    'touch-target rounded-sm px-2 py-1.5 text-sm font-medium whitespace-nowrap transition-colors',
     isActive ? 'text-ink' : 'text-ink-muted hover:text-ink',
   )
 
@@ -68,7 +68,7 @@ export function PublicLayout({ children }: { children?: ReactNode }) {
             </NavLink>
             <Link
               to={paths.login}
-              className="text-ink-muted hover:text-ink rounded-sm px-2 py-1.5 text-[13px] whitespace-nowrap transition-colors"
+              className="text-ink-muted hover:text-ink touch-target text-small rounded-sm px-2 py-1.5 whitespace-nowrap transition-colors"
             >
               Đăng nhập
             </Link>
@@ -86,7 +86,7 @@ export function PublicLayout({ children }: { children?: ReactNode }) {
       <footer className="border-line type-caption border-t">
         <div className="mx-auto flex max-w-[960px] flex-wrap items-center justify-between gap-2 px-4 py-6">
           <span>© 2026 HireFlow</span>
-          <Link to={paths.privacy} className="hover:text-ink rounded-sm underline">
+          <Link to={paths.privacy} className="hover:text-ink touch-target rounded-sm underline">
             Chính sách dữ liệu ứng viên
           </Link>
         </div>

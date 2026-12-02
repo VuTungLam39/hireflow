@@ -186,7 +186,7 @@ function CandidateHead({ app }: { app: CompareApplication }) {
       </div>
       <p className="type-caption">{APPLICATION_SOURCE[app.source].label}</p>
       {app.stale && (
-        <p className="bg-warn-soft text-warn rounded-xs px-2 py-1 text-[13px]">
+        <p className="bg-warn-soft text-warn text-small rounded-xs px-2 py-1">
           Chấm theo tiêu chí cũ – chấm lại để so sánh công bằng
         </p>
       )}
@@ -196,12 +196,12 @@ function CandidateHead({ app }: { app: CompareApplication }) {
 
 function CriterionCell({ item }: { item: CompareCriterion | undefined }) {
   if (!item || item.match === null)
-    return <p className="text-ink-muted text-[13px]">Chưa chấm theo tiêu chí này</p>
+    return <p className="text-ink-muted text-small">Chưa chấm theo tiêu chí này</p>
   return (
     <div className="space-y-1">
       <MatchIndicator level={item.match} />
       {item.evidence && (
-        <p className="type-body line-clamp-2 text-[13px]" title={item.evidence}>
+        <p className="type-body font-quote text-small line-clamp-2" title={item.evidence}>
           “<span className="mark-evidence">{item.evidence}</span>”
         </p>
       )}

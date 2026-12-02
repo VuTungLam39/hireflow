@@ -90,7 +90,7 @@ export function QuickView({ id, listQuery, hideScore, onClose, onPrev, onNext }:
                           rejected={!!b?.rejectedEvidence}
                         />
                         {b?.evidence && (
-                          <p className="type-body mt-0.5 text-[13px]">
+                          <p className="type-body font-quote text-small mt-0.5">
                             “<span className="mark-evidence">{b.evidence}</span>”
                           </p>
                         )}

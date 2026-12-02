@@ -76,7 +76,7 @@ export const RankingRow = memo(function RankingRow({
         selected ? 'bg-brand-soft/60' : 'hover:bg-canvas',
       )}
     >
-      <td className="h-[52px] py-2 pr-2 pl-4">
+      <td className="h-11 py-2 pr-2 pl-4">
         <span className="flex items-baseline gap-2">
           <span
             className={cn(

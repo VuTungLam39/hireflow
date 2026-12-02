@@ -18,7 +18,7 @@ const variants = {
 } as const
 
 const sizes = {
-  sm: 'h-8 px-2.5 text-[13px]',
+  sm: 'h-8 px-2.5 text-small',
   md: 'h-9 px-3.5 text-sm',
   lg: 'h-11 px-5 text-sm',
   icon: 'size-9 pointer-coarse:after:inset-x-auto pointer-coarse:after:left-1/2 pointer-coarse:after:w-11 pointer-coarse:after:-translate-x-1/2',
@@ -33,7 +33,8 @@ export type ButtonStyle = { variant?: ButtonVariant; size?: ButtonSize }
 export function buttonVariants({ variant = 'primary', size = 'md' }: ButtonStyle = {}) {
   return cn(
     'relative inline-flex items-center justify-center gap-1.5 rounded-ui font-medium whitespace-nowrap select-none',
-    'transition-colors duration-150 ease-(--ease-standard)',
+    'transition-[color,background-color,border-color,scale] duration-100 ease-(--ease-standard)',
+    variant !== 'link' && 'active:scale-[0.97] active:brightness-95 motion-reduce:active:scale-100',
     'disabled:pointer-events-none',
     '[&:disabled:not([data-loading])]:bg-ui-sunken [&:disabled:not([data-loading])]:text-ui-muted [&:disabled:not([data-loading])]:border-transparent',
     'aria-disabled:cursor-not-allowed aria-disabled:bg-ui-sunken aria-disabled:text-ui-muted',

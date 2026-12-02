@@ -250,7 +250,7 @@ export default function ApplicationsPage() {
         density === 'compact' ? (
           <span className="type-caption whitespace-nowrap">{formatDateTime(a.createdAt)}</span>
         ) : (
-          <span className="block text-[13px] leading-5 whitespace-nowrap">
+          <span className="text-small block leading-5 whitespace-nowrap">
             <span className="text-ink-2 block">{formatDate(a.createdAt)}</span>
             <span className="text-ink-muted block">{formatTime(a.createdAt)}</span>
           </span>

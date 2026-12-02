@@ -56,10 +56,10 @@ function useScrollActive(listRef: RefObject<HTMLDivElement | null>, value: strin
 const listClass = 'border-line -mb-px flex gap-5 overflow-x-auto scroll-smooth border-b'
 const itemClass = (active: boolean) =>
   cn(
-    'relative -mb-px flex h-10 shrink-0 items-center gap-1.5 border-b-2 text-sm whitespace-nowrap transition-colors duration-150',
+    'relative -mb-px flex h-10 pointer-coarse:h-11 shrink-0 items-center gap-1.5 border-b-2 text-sm whitespace-nowrap transition-colors duration-150',
     active
       ? 'border-brand text-ink font-semibold'
-      : 'text-ink-muted hover:text-ink border-transparent font-medium',
+      : 'text-ink-muted hover:text-ink active:text-ink border-transparent font-medium active:bg-sunken',
   )
 
 function TabLabel<T extends string>({ tab, active }: { tab: Tab<T>; active: boolean }) {
@@ -70,7 +70,7 @@ function TabLabel<T extends string>({ tab, active }: { tab: Tab<T>; active: bool
       {!!tab.count && (
         <span
           className={cn(
-            'num rounded-xs text-[13px] font-normal',
+            'num text-small rounded-xs font-normal',
             active ? 'text-ink-2' : 'text-ink-muted',
             tab.count > 0 && tab.tone === 'marker' && 'bg-marker text-ink px-1.5 font-semibold',
             tab.count > 0 && tab.tone === 'bad' && 'text-bad font-semibold',

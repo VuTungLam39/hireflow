@@ -38,11 +38,13 @@ export function Sheet({
   return (
     <RD.Root open={open} onOpenChange={onOpenChange}>
       <RD.Portal container={container}>
-        <RD.Overlay className={`${overlayClass} animate-overlay-sheet`} />
+        <RD.Overlay
+          className={`${overlayClass} animate-overlay-sheet data-[state=closed]:animate-fade-out`}
+        />
         <RD.Content
           aria-describedby={undefined}
           {...focus}
-          className="bg-surface text-ink-2 shadow-float animate-slide-in-right min-[600px]:border-line fixed inset-0 z-50 flex flex-col focus:outline-none min-[600px]:left-auto min-[600px]:w-[480px] min-[600px]:border-l"
+          className="bg-surface text-ink-2 shadow-float animate-slide-in-right data-[state=closed]:animate-slide-out-right min-[600px]:border-line fixed inset-0 z-50 flex flex-col focus:outline-none min-[600px]:left-auto min-[600px]:w-[480px] min-[600px]:border-l"
         >
           <div className="border-line-soft flex items-center gap-2 border-b px-5 py-3">
             <RD.Title className={`${dialogTitleClass} min-w-0 flex-1 truncate text-lg`}>

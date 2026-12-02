@@ -22,7 +22,9 @@ Element.prototype.releasePointerCapture ??= function () {}
 afterEach(() => {
   cleanup()
   localStorage.clear()
+  document.querySelector('[data-announcer]')?.replaceChildren()
 })
 
 // P8-8a
-configure({ asyncUtilTimeout: 8000 })
+// vùng đọc toàn cục (lib/announce) lặp lại chữ đang hiện, không để getByText bắt trúng
+configure({ asyncUtilTimeout: 8000, defaultIgnore: 'script, style, [data-announcer]' })

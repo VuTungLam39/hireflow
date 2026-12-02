@@ -218,7 +218,7 @@ export function RequirementEditor({
                 </p>
               )}
               {err && (
-                <p role="alert" className="text-bad text-[13px]">
+                <p role="alert" className="text-bad text-small">
                   {err.label?.message ?? err.keywords?.message ?? err.minYears?.message}
                 </p>
               )}
@@ -227,8 +227,8 @@ export function RequirementEditor({
         })}
       </ol>
 
-      {rowErrors?.root?.message && <p className="text-bad text-[13px]">{rowErrors.root.message}</p>}
-      {rowErrors?.message && <p className="text-bad text-[13px]">{rowErrors.message}</p>}
+      {rowErrors?.root?.message && <p className="text-bad text-small">{rowErrors.root.message}</p>}
+      {rowErrors?.message && <p className="text-bad text-small">{rowErrors.message}</p>}
 
       {!readOnly && (
         <div className="flex flex-wrap items-center justify-between gap-3">

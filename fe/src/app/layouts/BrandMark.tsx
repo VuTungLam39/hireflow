@@ -72,7 +72,7 @@ export function BrandMark({
           {tagline && (
             <span
               className={cn(
-                'mt-0.5 text-[13px] font-medium',
+                'text-small mt-0.5 font-medium',
                 dark ? 'text-rail-muted' : 'text-ink-muted',
               )}
             >

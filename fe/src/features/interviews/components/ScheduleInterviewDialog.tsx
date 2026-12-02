@@ -209,7 +209,7 @@ export function ScheduleInterviewDialog({
                           <span className="text-ink block font-medium">{u.fullName}</span>
                           <span className="type-caption block truncate">{u.email}</span>
                           {busyAt(u.id) && (
-                            <span className="text-warn block text-[13px] font-medium">
+                            <span className="text-warn text-small block font-medium">
                               Đã có buổi khác lúc {busyAt(u.id)}
                             </span>
                           )}

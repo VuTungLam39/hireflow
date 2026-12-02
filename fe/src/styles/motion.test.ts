@@ -28,6 +28,9 @@ it.each([
   ['slide-in-right', 'slow'],
   ['slide-in-left', 'slow'],
   ['slide-in-up', 'slow'],
+  ['fade-out', 'fast'],
+  ['slide-out-right', 'base'],
+  ['slide-out-left', 'base'],
 ])('%s uses the %s token', (name, token) => {
   expect(animations[name]).toBe(`var(--duration-${token})`)
 })

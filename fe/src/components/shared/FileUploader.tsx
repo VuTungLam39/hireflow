@@ -117,7 +117,7 @@ export function FileUploader({
                 disabled={disabled}
                 onClick={() => inputRef.current?.click()}
                 aria-describedby={errorId}
-                className="text-brand font-medium underline-offset-2 hover:underline disabled:opacity-50"
+                className="text-brand touch-target font-medium underline-offset-2 hover:underline disabled:opacity-50"
               >
                 chọn từ máy
               </button>
@@ -135,6 +135,7 @@ export function FileUploader({
         type="file"
         accept={accept.join(',')}
         className="sr-only"
+        tabIndex={-1}
         aria-invalid={!!message || undefined}
         aria-describedby={errorId}
         disabled={disabled}
@@ -145,7 +146,7 @@ export function FileUploader({
       />
 
       {message && (
-        <p id={errorId} role="alert" className="text-bad text-[13px] leading-5">
+        <p id={errorId} role="alert" className="text-bad text-small leading-5">
           {message}
         </p>
       )}
