@@ -199,7 +199,7 @@ export function SearchInput({
         type="search"
         aria-label={label}
         placeholder={placeholder}
-        className={size === 'lg' ? 'h-11 pl-10 text-[15px]' : 'pl-9'}
+        className={size === 'lg' ? 'text-quote h-11 pl-10' : 'pl-9'}
         value={text}
         onChange={(e) => handleChange(e.target.value)}
       />

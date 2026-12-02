@@ -141,7 +141,7 @@ export function FeedbackDialog({
             ))}
           </div>
           {touched && !recommendation && (
-            <p id="fb-recommendation-error" className="text-ui-danger text-[13px]">
+            <p id="fb-recommendation-error" className="text-ui-danger text-small">
               Chọn đề xuất của bạn.
             </p>
           )}

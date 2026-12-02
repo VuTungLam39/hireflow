@@ -7,15 +7,13 @@ export function MyFeedbackStatus({ value }: { value: MyFeedback | undefined }) {
   if (!value) return <span className="text-ink-muted">—</span>
   if (value.kind === 'sent')
     return (
-      <span className="text-good-ink inline-flex items-center gap-1 text-[13px] font-medium whitespace-nowrap">
+      <span className="text-good-ink text-small inline-flex items-center gap-1 font-medium whitespace-nowrap">
         <Check aria-hidden className="size-3.5" />
         Đã gửi
       </span>
     )
   if (value.kind === 'due')
-    return (
-      <span className="text-warn text-[13px] font-medium whitespace-nowrap">Cần gửi phiếu</span>
-    )
+    return <span className="text-warn text-small font-medium whitespace-nowrap">Cần gửi phiếu</span>
   return (
     <span className="type-caption num whitespace-nowrap">Phỏng vấn {formatDate(value.at)}</span>
   )

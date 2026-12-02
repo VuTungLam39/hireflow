@@ -181,7 +181,7 @@ function StagesForm({
                 )}
               </div>
               {stage.locked && (
-                <p className="text-ink-2 flex items-center gap-1.5 text-[13px]">
+                <p className="text-ink-2 text-small flex items-center gap-1.5">
                   <Lock aria-hidden className="size-3.5" />
                   Đã có phiếu đánh giá: chỉ đổi được tên vòng và tên tiêu chí.
                 </p>
@@ -259,7 +259,7 @@ function StagesForm({
                 </div>
               )}
               {problem?.key === stage.key && (
-                <p role="alert" className="text-bad text-[13px]">
+                <p role="alert" className="text-bad text-small">
                   {problem.message}
                 </p>
               )}
@@ -268,7 +268,7 @@ function StagesForm({
         })}
       </ol>
       {problem && !problem.key && (
-        <p role="alert" className="text-bad text-[13px]">
+        <p role="alert" className="text-bad text-small">
           {problem.message}
         </p>
       )}

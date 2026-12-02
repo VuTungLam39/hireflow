@@ -119,7 +119,7 @@ export function DateRangeFilter({
                 setOpen(false)
               }}
               className={cn(
-                'rounded-sm border px-2.5 py-1 text-[13px] font-medium transition-colors',
+                'text-small rounded-sm border px-2.5 py-1 font-medium transition-colors',
                 active
                   ? 'border-brand/40 bg-brand-soft text-brand'
                   : 'border-line-strong text-ink-2 hover:border-ink-faint hover:text-ink',

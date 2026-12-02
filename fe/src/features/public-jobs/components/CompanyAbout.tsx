@@ -19,7 +19,7 @@ export function CompanyAbout({ company }: { company: PublicCompanyRef }) {
       </div>
       <Link
         to={links.publicCompany(company.slug)}
-        className="text-brand inline-flex items-center gap-1.5 text-sm font-medium hover:underline"
+        className="text-brand touch-target inline-flex items-center gap-1.5 text-sm font-medium hover:underline"
       >
         Xem trang công ty và các vị trí khác
         <ArrowRight className="size-4" />

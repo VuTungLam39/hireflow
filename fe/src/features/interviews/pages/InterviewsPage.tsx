@@ -284,7 +284,7 @@ function AgendaRow({
     <li className="grid gap-x-6 gap-y-1 px-5 py-3.5 md:grid-cols-[8.5rem_minmax(0,1fr)_auto] md:items-start">
       <p className={cn('num', cancelled ? 'text-ink-muted line-through' : 'text-ink')}>
         {withDate && (
-          <span className="text-ink-2 block text-[13px]">{formatDate(iv.scheduledAt)}</span>
+          <span className="text-ink-2 text-small block">{formatDate(iv.scheduledAt)}</span>
         )}
         <span className="font-semibold">
           {formatTime(iv.scheduledAt)}–{formatTime(end)}
@@ -320,7 +320,7 @@ function AgendaRow({
           <p className="type-caption mt-0.5">Lý do huỷ: {iv.cancelReason}</p>
         )}
       </div>
-      <p className="text-[13px] font-medium md:text-right">
+      <p className="text-small font-medium md:text-right">
         {cancelled ? (
           <span className="text-ink-muted">Đã huỷ</span>
         ) : pending ? (
@@ -398,7 +398,7 @@ function WeekView({
                     >
                       <p
                         className={cn(
-                          'num flex items-center gap-1.5 text-[13px] font-semibold',
+                          'num text-small flex items-center gap-1.5 font-semibold',
                           cancelled ? 'text-ink-muted line-through' : 'text-ink',
                         )}
                       >
@@ -414,7 +414,7 @@ function WeekView({
                       <Link
                         to={detailLink('application', iv.applicationId)}
                         className={cn(
-                          'text-ink hover:text-brand block truncate text-[13px] font-medium',
+                          'text-ink hover:text-brand text-small block truncate font-medium',
                           cancelled && 'line-through',
                         )}
                       >

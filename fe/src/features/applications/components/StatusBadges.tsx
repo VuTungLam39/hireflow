@@ -41,7 +41,7 @@ export function StatusPill({
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 text-[13px] leading-5 font-medium whitespace-nowrap',
+        'text-small inline-flex items-center gap-1.5 leading-5 font-medium whitespace-nowrap',
         status === 'HIRED'
           ? 'text-good-ink'
           : status === 'WITHDRAWN'
@@ -70,7 +70,7 @@ export function AiStatusBadge({ status }: { status: AiStatus }) {
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 text-[13px] leading-5 whitespace-nowrap',
+        'text-small inline-flex items-center gap-1.5 leading-5 whitespace-nowrap',
         status === 'FAILED' ? 'text-bad' : 'text-ink-muted',
       )}
     >
@@ -94,7 +94,7 @@ export function ScoreFlags({ flags, compact }: { flags: ScoreFlag[]; compact?: b
             key={flag}
             title={compact ? label : undefined}
             className={cn(
-              'inline-flex items-center gap-1 text-[13px] leading-5 whitespace-nowrap',
+              'text-small inline-flex items-center gap-1 leading-5 whitespace-nowrap',
               danger ? 'text-bad' : 'text-warn',
             )}
           >
@@ -162,7 +162,7 @@ export function ScoreBadge({
 export function OfferStatusBadge({ status }: { status: OfferStatus }) {
   const { label, tone } = OFFER_STATUS[status]
   return (
-    <span className="text-ink inline-flex items-center gap-1.5 text-[13px] leading-5 font-medium whitespace-nowrap">
+    <span className="text-ink text-small inline-flex items-center gap-1.5 leading-5 font-medium whitespace-nowrap">
       <span aria-hidden className={cn('size-2 rounded-full', TONE_DOT[tone])} />
       {label}
     </span>

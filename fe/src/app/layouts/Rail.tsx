@@ -28,7 +28,7 @@ function RailNav({ groups, activeId, iconMode }: RailProps & { iconMode: boolean
       <nav className="flex-1 space-y-6 overflow-y-auto px-2.5 py-4" aria-label="Điều hướng chính">
         {groups.map((group) => (
           <div key={group.title}>
-            <p className={cn('text-rail-muted mb-1.5 px-2.5 text-[13px] font-medium', label)}>
+            <p className={cn('text-rail-muted text-small mb-1.5 px-2.5 font-medium', label)}>
               {group.title}
             </p>
             <ul className="space-y-0.5">
@@ -81,7 +81,7 @@ function RailNav({ groups, activeId, iconMode }: RailProps & { iconMode: boolean
       <div className="border-rail-line border-t p-2.5">
         {user?.organization && (
           <p
-            className={cn('text-rail-text truncate px-2.5 pb-2 text-[13px] font-medium', label)}
+            className={cn('text-rail-text text-small truncate px-2.5 pb-2 font-medium', label)}
             title={user.organization.name}
           >
             {user.organization.name}
@@ -118,7 +118,7 @@ export function Rail({ groups, activeId }: RailProps) {
   return (
     <aside
       aria-label="Thanh điều hướng"
-      className="on-dark bg-rail text-rail-text sticky top-0 flex h-dvh w-16 shrink-0 flex-col min-[1100px]:w-[232px]"
+      className="on-dark bg-rail text-rail-text sticky top-0 flex h-dvh w-16 shrink-0 flex-col min-[1100px]:w-[clamp(232px,14.5rem,320px)]"
     >
       <div className="flex h-14 shrink-0 items-center justify-center px-0 min-[1100px]:justify-start min-[1100px]:px-4">
         <Link to={paths.home} aria-label="HireFlow – Hôm nay" className="rounded-sm">

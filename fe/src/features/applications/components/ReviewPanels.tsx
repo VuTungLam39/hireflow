@@ -95,7 +95,7 @@ export function ScorePanel({
             <div className="mt-3 space-y-1">
               <ScoreFlags flags={app.flags} />
               {outdated && (
-                <p className="text-warn text-[13px]">
+                <p className="text-warn text-small">
                   Điểm theo tiêu chí phiên bản {app.scoredJdVersion}; tin đang ở phiên bản{' '}
                   {app.job.jdVersion}.
                 </p>
@@ -194,7 +194,7 @@ function RejectedEvidence({ app }: { app: ApplicationDetail }) {
           <li key={r.id} className="bg-bad-soft rounded-xs px-2.5 py-2">
             <p className="type-caption">{r.label}</p>
             <p className="text-ink-2">“{r.quote}”</p>
-            <p className="text-bad mt-0.5 text-[13px]">
+            <p className="text-bad text-small mt-0.5">
               Không tìm thấy nguyên văn trong CV nên không được tính.
             </p>
           </li>

@@ -7,7 +7,10 @@ export function Select({ className, ...props }: ComponentProps<'select'>) {
   return (
     <span className={cn('relative inline-flex', className)}>
       <select
-        className={cn(fieldBase, 'h-9 cursor-pointer appearance-none pr-9 pl-3')}
+        className={cn(
+          fieldBase,
+          'h-9 cursor-pointer appearance-none pr-9 pl-3 pointer-coarse:h-11',
+        )}
         {...props}
       />
       <ChevronDown

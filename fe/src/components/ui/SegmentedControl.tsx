@@ -42,7 +42,7 @@ export function SegmentedControl<T extends string>({
             onClick={() => onChange(opt.value)}
             className={cn(
               'rounded-inset border px-3 font-medium whitespace-nowrap transition-colors duration-150',
-              size === 'sm' ? 'h-7 text-[13px]' : 'h-8 text-sm',
+              size === 'sm' ? 'text-small h-7' : 'h-8 text-sm',
               active
                 ? 'border-line bg-surface text-ink'
                 : 'text-ink-muted hover:text-ink border-transparent',

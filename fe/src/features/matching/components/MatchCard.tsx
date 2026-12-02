@@ -49,7 +49,7 @@ export function MatchCard({ match, canInvite, inviting, onInvite }: MatchCardPro
             <ScoreFlags flags={match.flags} />
           </div>
           {quote?.evidence && (
-            <p className="type-body text-[13px]">
+            <p className="type-body font-quote text-small">
               <span className="text-ink-muted">{quote.label}: </span>“
               <span className="mark-evidence">{quote.evidence}</span>”
             </p>

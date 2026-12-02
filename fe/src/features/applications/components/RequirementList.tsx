@@ -64,7 +64,7 @@ export function RequirementList({
             <MatchIndicator level={level} rejected={!!item?.rejectedEvidence} className="mt-1" />
 
             {item?.evidence && (
-              <blockquote className="type-body mt-2">
+              <blockquote className="type-body font-quote mt-2">
                 “<span className="mark-evidence">{item.evidence}</span>”
               </blockquote>
             )}

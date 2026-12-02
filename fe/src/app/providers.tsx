@@ -20,7 +20,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
             toast:
               'on-dark bg-ink text-white shadow-float flex w-full items-center gap-3 rounded-sm px-4 py-3 text-sm sm:w-[380px]',
             title: 'font-normal leading-5',
-            description: 'text-white/70 text-[13px]',
+            description: 'text-white/70 text-small',
             actionButton:
               'text-marker ml-auto shrink-0 font-semibold hover:underline underline-offset-2',
             cancelButton: 'text-white/70 ml-auto shrink-0',

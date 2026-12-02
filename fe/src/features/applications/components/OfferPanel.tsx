@@ -280,7 +280,7 @@ function OfferDialog({
       <div className="space-y-4">
         {/* Q1, BR-STS-01 */}
         {!offer && noFeedback && (
-          <p role="note" className="bg-warn-soft text-warn rounded-xs px-3 py-2 text-[13px]">
+          <p role="note" className="bg-warn-soft text-warn text-small rounded-xs px-3 py-2">
             Hồ sơ chưa có phiếu đánh giá phỏng vấn nào.
           </p>
         )}

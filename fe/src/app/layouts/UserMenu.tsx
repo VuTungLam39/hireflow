@@ -31,13 +31,13 @@ export function UserMenu() {
             {...props}
             aria-label={`Tài khoản: ${user.fullName}`}
             className={cn(
-              'hover:bg-sunken flex items-center gap-2.5 rounded-sm py-1 pr-1.5 pl-1 transition-colors',
+              'hover:bg-sunken touch-target flex items-center gap-2.5 rounded-sm py-1 pr-1.5 pl-1 transition-colors',
               open && 'bg-sunken',
             )}
           >
             <Avatar name={user.fullName} size="sm" />
             <span className="hidden min-w-0 text-left leading-tight lg:block">
-              <span className="text-ink block max-w-40 truncate text-[13px] font-medium">
+              <span className="text-ink text-small block max-w-40 truncate font-medium">
                 {user.fullName}
               </span>
               <span className="text-ink-muted block text-xs">{ROLE_LABELS[user.role]}</span>
