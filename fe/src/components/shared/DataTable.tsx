@@ -178,7 +178,10 @@ export function DataTable<T>({
               : 'md:mx-0 md:block md:rounded-md md:border md:max-lg:overflow-x-auto md:max-lg:[--sticky-top:0px]',
           )}
         >
-          <table className="w-full border-separate border-spacing-0 text-left text-sm">
+          <table
+            data-density={density}
+            className="group/dt w-full border-separate border-spacing-0 text-left text-sm"
+          >
             {caption && <caption className="sr-only">{caption}</caption>}
             <thead>
               <tr>

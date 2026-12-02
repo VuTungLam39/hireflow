@@ -31,7 +31,7 @@ const columns: Column<CandidateListItem>[] = [
         <Avatar name={c.fullName} size="sm" />
         <div className="min-w-0">
           <CandidateName candidate={c} />
-          <p className="type-caption truncate">
+          <p className="type-caption truncate group-data-[density=compact]/dt:hidden">
             {c.anonymizedAt ? `Đã ẩn danh ${formatDate(c.anonymizedAt)}` : c.email}
           </p>
         </div>
@@ -69,7 +69,7 @@ function LastJob({ candidate: c }: { candidate: CandidateListItem }) {
   return (
     <div className="min-w-0">
       <p className="text-ink-2 truncate">{c.lastJob.title}</p>
-      <p className="type-caption flex flex-wrap items-center gap-x-1.5">
+      <p className="type-caption flex flex-wrap items-center gap-x-1.5 group-data-[density=compact]/dt:hidden">
         <StatusPill status={c.lastJob.status} />
         {others > 0 && <span>· và {others.toLocaleString('vi-VN')} lần nộp khác</span>}
       </p>
