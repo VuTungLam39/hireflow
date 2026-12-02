@@ -413,6 +413,7 @@ Các file cấu hình: [`render.yaml`](render.yaml) (Blueprint của Render) và
    | `DATABASE_URL` | Chuỗi kết nối Neon ở bước 1 |
    | `S3_ENDPOINT`, `S3_REGION`, `S3_BUCKET`, `S3_ACCESS_KEY`, `S3_SECRET_KEY` | Bước 2 |
    | `GEMINI_API_KEY`, `GEMINI_MODEL` | Key ở https://aistudio.google.com. `LLM_PROVIDERS=gemini`, model dự phòng `GEMINI_MODEL_FALLBACK` đã khai báo trong `render.yaml`. Groq không dùng trên production: đã tắt `llama-3.3-70b-versatile` (16/08/2026) và trả 403 "Access denied" khi gọi từ mạng dev ở Việt Nam (thử 16/11/2026); muốn bật lại thì thêm `groq` vào `LLM_PROVIDERS` cùng `GROQ_API_KEY`, `GROQ_MODEL` |
+   | `AI_LLM_PER_MINUTE` | Số CV tối đa được trích xuất bằng LLM mỗi phút, tính cho cả hệ thống (mặc định và trong `render.yaml`: 10, giữ hạn mức Gemini miễn phí). CV vượt mức chờ sang phút sau với trạng thái "Đang xử lý": 30 CV nộp cùng phút thì CV cuối chờ khoảng 3 phút. Tăng giá trị khi đổi sang gói trả phí hoặc có đợt nộp lớn, sửa ở Render rồi khởi động lại dịch vụ |
    | `CORS_ORIGINS` | **Bắt buộc** (thiếu thì API không khởi động): domain Vercel dự kiến, ví dụ `https://hireflow.vercel.app`; nhiều domain ngăn cách bằng dấu phẩy |
 
    Các biến còn lại đã có sẵn trong `render.yaml`. `JWT_ACCESS_SECRET` do Render tự sinh, còn `REDIS_URL` lấy từ `hireflow-redis` qua mạng nội bộ.
@@ -510,7 +511,7 @@ Neon giữ lịch sử thay đổi trong một khoảng thời gian (gói free n
 
 | Nơi đặt | Biến |
 | --- | --- |
-| Render `hireflow-api` | `NODE_ENV`, `CORS_ORIGINS`, `TRUST_PROXY`, `DEBUG_CLIENT_IP`, `DATABASE_URL`, `DB_SSL`, `REDIS_URL`, `JWT_*`, `STORAGE_DRIVER`, `S3_*`, `LLM_PROVIDERS`, `GEMINI_*`, `EMBEDDING_*`, `CV_RETENTION_MONTHS`, `PRERENDER_DEPLOY_HOOK_URL`; MVP 3: `EMAIL_PROVIDER=mailjet`, `MAILJET_API_KEY`, `MAILJET_SECRET_KEY`, `EMAIL_FROM` (địa chỉ gửi đã xác minh trên Mailjet), `EMAIL_FROM_NAME`, `APP_PUBLIC_URL` (bắt buộc ở production, dùng dựng link trong email) |
+| Render `hireflow-api` | `NODE_ENV`, `CORS_ORIGINS`, `TRUST_PROXY`, `DEBUG_CLIENT_IP`, `DATABASE_URL`, `DB_SSL`, `REDIS_URL`, `JWT_*`, `STORAGE_DRIVER`, `S3_*`, `LLM_PROVIDERS`, `GEMINI_*`, `AI_LLM_PER_MINUTE`, `EMBEDDING_*`, `CV_RETENTION_MONTHS`, `PRERENDER_DEPLOY_HOOK_URL`; MVP 3: `EMAIL_PROVIDER=mailjet`, `MAILJET_API_KEY`, `MAILJET_SECRET_KEY`, `EMAIL_FROM` (địa chỉ gửi đã xác minh trên Mailjet), `EMAIL_FROM_NAME`, `APP_PUBLIC_URL` (bắt buộc ở production, dùng dựng link trong email) |
 | Render `hireflow-redis` | Không có. `maxmemoryPolicy: noeviction` để BullMQ không bị mất key |
 | Vercel | `PRERENDER_API_URL` (tuỳ chọn, nên đặt). URL API cho rewrite nằm trong `fe/vercel.json` |
 | Máy local khi seed | Xem bước 4 |
