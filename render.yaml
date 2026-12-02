@@ -88,6 +88,8 @@ services:
         value: gemini
       - key: AI_PROMPT_VERSION
         value: v4
+      - key: AI_LLM_PER_MINUTE
+        value: '10'
       - key: GEMINI_API_KEY
         sync: false
       - key: GEMINI_MODEL
