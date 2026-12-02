@@ -29,6 +29,8 @@ export interface PrerenderOptions {
   fetchTimeoutMs?: number
 }
 
+export { EARLY_CLICKS_SCRIPT } from './shared'
+
 export interface PrerenderedPage {
   path: string
   file: string

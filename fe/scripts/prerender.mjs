@@ -30,7 +30,7 @@ try {
     logLevel: 'warn',
     build: { ssr: 'src/prerender/entry.tsx', outDir: ssrDir, emptyOutDir: true },
   })
-  const { prerenderPublicPages, buildSitemap } = await import(
+  const { prerenderPublicPages, buildSitemap, EARLY_CLICKS_SCRIPT } = await import(
     pathToFileURL(join(ssrDir, 'entry.js')).href
   )
   const pages = await prerenderPublicPages({
@@ -52,7 +52,7 @@ try {
       .replace('<title>HireFlow</title>', page.head)
       .replace(
         '<div id="root"></div>',
-        `<div id="root">${page.html}</div>\n    <script>${page.payload}</script>`,
+        `<div id="root">${page.html}</div>\n    <script>${page.payload};${EARLY_CLICKS_SCRIPT}</script>`,
       )
       // P3-F6: HTML đã đủ nội dung, nhường băng thông cho CSS và ảnh; hydrate tải JS sau một vòng mạng
       .replace(/\s*<link rel="modulepreload"[^>]*>/g, '')

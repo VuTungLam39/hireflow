@@ -1,8 +1,13 @@
-import { StrictMode } from 'react'
+import { StrictMode, useEffect } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import { RouterProvider } from 'react-router/dom'
 import { AppProviders } from '@/app/providers'
-import { hydrateQueryCache, readPrerenderPayload, resolveLazyRoutes } from '@/prerender/hydrate'
+import {
+  hydrateQueryCache,
+  readPrerenderPayload,
+  replayEarlyClicks,
+  resolveLazyRoutes,
+} from '@/prerender/hydrate'
 import { createAppRouter, ROOT_ROUTE_ID, routes } from '@/routes/router'
 import './index.css'
 
@@ -19,6 +24,12 @@ window.addEventListener('vite:preloadError', (event) => {
   event.preventDefault()
   window.location.reload()
 })
+
+// Issue #199
+function HydrationDone() {
+  useEffect(() => replayEarlyClicks(), [])
+  return null
+}
 
 async function bootstrap() {
   const container = document.getElementById('root')!
@@ -45,6 +56,7 @@ async function bootstrap() {
     <StrictMode>
       <AppProviders>
         <RouterProvider router={router} />
+        <HydrationDone />
       </AppProviders>
     </StrictMode>,
   )
