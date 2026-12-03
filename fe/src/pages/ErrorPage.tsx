@@ -1,11 +1,14 @@
 import { RotateCw } from 'lucide-react'
 import { isRouteErrorResponse, useRouteError } from 'react-router'
 import { Button } from '@/components/ui'
+import { useDocumentTheme } from '@/hooks/use-document-theme'
 import { getErrorRef } from '@/lib/errors'
 import NotFoundPage from './NotFoundPage'
 import { SystemMessage } from './SystemMessage'
 
 export default function ErrorPage() {
+  // #201
+  useDocumentTheme('v2')
   const error = useRouteError()
 
   if (isRouteErrorResponse(error) && error.status === 404) return <NotFoundPage />
