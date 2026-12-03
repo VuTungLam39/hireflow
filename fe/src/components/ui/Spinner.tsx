@@ -1,3 +1,4 @@
+import { useDocumentTheme } from '@/hooks/use-document-theme'
 import { cn } from '@/lib/utils'
 
 export function Spinner({ className, label = 'Đang tải' }: { className?: string; label?: string }) {
@@ -26,6 +27,8 @@ export function TopProgress() {
 }
 
 export function PageLoader() {
+  // #201
+  useDocumentTheme('v2')
   return (
     <div className="bg-canvas min-h-dvh">
       <TopProgress />

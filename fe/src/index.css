@@ -334,7 +334,7 @@
   }
 }
 
-/* Thang chữ – 2 họ chữ: Bricolage Grotesque cho tiêu đề và con số, Be Vietnam Pro cho phần còn lại */
+/* Thang chữ – một họ chữ Be Vietnam Pro cho mọi vai trò */
 /* UI-09: mở rộng vùng bấm lên ≥44 px với con trỏ thô mà không đổi bố cục */
 @utility touch-target {
   @media (pointer: coarse) {

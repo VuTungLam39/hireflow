@@ -228,7 +228,9 @@ Test thêm 3 (UI-22, UI-23, UI-24); cả 3 trượt trên code cũ. FE vitest 37
 
 ## 10. Đợt B: tiến độ (02/12/2026)
 
-Đã có PR #204 (nhánh `fix/ui-26-28-07`, đang mở): UI-26, UI-28, UI-07. Nhánh `fix/ui-dot-b-con-lai` (tách từ #204, phải merge sau #204) làm phần còn lại:
+**Cập nhật 03/12:** #204 đã merge; đợt B, UI-09, đợt C và D vào `main` qua #208; baseline và hàng bảng gọn qua #212, #213. Các mục dưới đây là ghi chép tại ngày 02/12.
+
+PR #204 (nhánh `fix/ui-26-28-07`): UI-26, UI-28, UI-07. Nhánh `fix/ui-dot-b-con-lai` (tách từ #204, phải merge sau #204) làm phần còn lại:
 
 | ID | Đã sửa | Ghi chú |
 |---|---|---|
