@@ -1,5 +1,5 @@
 import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react'
-import type { KeyboardEvent, ReactNode } from 'react'
+import { useEffect, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { Checkbox, Pagination, Skeleton, Spinner } from '@/components/ui'
 import { cn } from '@/lib/utils'
 import type { Density } from '@/stores/ui.store'
@@ -94,6 +94,7 @@ export function DataTable<T>({
   dataUpdatedAt,
 }: DataTableProps<T>) {
   const container = layout === 'container'
+  const slow = useSlow(!!isFetching)
   if (isPending) return <TableSkeleton columns={columns.length} density={density} />
   if (isError && !data) return <ErrorState error={error} onRetry={onRetry} />
   if (!data?.length)
@@ -164,9 +165,9 @@ export function DataTable<T>({
       {stale && <StaleNotice updatedAt={dataUpdatedAt} onRetry={onRetry} />}
       <div
         aria-busy={isFetching || undefined}
-        className={cn('relative', isFetching && 'opacity-70 transition-opacity')}
+        className={cn('relative transition-opacity', slow && 'opacity-70')}
       >
-        {isFetching && (
+        {slow && (
           <Spinner className="text-brand absolute -top-6 right-0 size-3.5" label="Đang cập nhật" />
         )}
 
@@ -266,7 +267,8 @@ export function DataTable<T>({
                     onKeyDown={interactive ? (e) => onRowKey(e, row) : undefined}
                     className={cn(
                       'group/row transition-colors duration-100 focus-visible:-outline-offset-2',
-                      interactive && 'cursor-pointer',
+                      interactive &&
+                        'active:not-has-[:is(a,button,input,label,select):active]:bg-sunken cursor-pointer',
                       checked || active ? 'bg-brand-soft/50' : 'hover:bg-canvas',
                     )}
                   >
@@ -354,7 +356,11 @@ export function DataTable<T>({
                   </span>
                 )}
                 <div
-                  className={cn('min-w-0 flex-1', interactive && 'cursor-pointer')}
+                  className={cn(
+                    'min-w-0 flex-1',
+                    interactive &&
+                      'active:not-has-[:is(a,button,input,label,select):active]:bg-sunken cursor-pointer rounded-sm',
+                  )}
                   onClick={() => (onRowClick ?? onRowOpen)?.(row)}
                 >
                   {mobileRow ? (
@@ -406,6 +412,20 @@ export function DataTable<T>({
   )
 }
 
+// UI-21: lượt làm mới nhanh không làm bảng chớp mờ
+function useSlow(busy: boolean) {
+  const [slow, setSlow] = useState(false)
+  useEffect(() => {
+    if (!busy) return
+    const timer = setTimeout(() => setSlow(true), 200)
+    return () => {
+      clearTimeout(timer)
+      setSlow(false)
+    }
+  }, [busy])
+  return slow
+}
+
 const thClass =
   'border-line bg-sunken type-overline sticky top-[var(--sticky-top,3.5rem)] z-10 h-10 border-b px-4 whitespace-nowrap first:rounded-tl-md first:pl-5 last:rounded-tr-md'
 const priorityClass = {
@@ -414,7 +434,8 @@ const priorityClass = {
   3: '@max-[839.98px]:hidden',
   4: '@max-[1023.98px]:hidden',
 } as const
-const stickyCellClass = 'bg-surface group-hover/row:bg-canvas sticky left-0 z-[1]'
+const stickyCellClass =
+  'bg-surface group-hover/row:bg-canvas group-[:active:not(:has(:is(a,button,input,label,select):active))]/row:bg-sunken sticky left-0 z-[1]'
 const tdClass =
   'border-line-soft border-b px-4 align-middle first:pl-5 [tr:last-child_&]:border-b-0'
 

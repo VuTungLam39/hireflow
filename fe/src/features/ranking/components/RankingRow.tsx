@@ -72,7 +72,7 @@ export const RankingRow = memo(function RankingRow({
         }
       }}
       className={cn(
-        'border-line-soft relative cursor-pointer border-b transition-colors duration-100 last:border-b-0 focus-visible:-outline-offset-2',
+        'border-line-soft active:not-has-[:is(a,button,input,label,select):active]:bg-sunken relative cursor-pointer border-b transition-colors duration-100 last:border-b-0 focus-visible:-outline-offset-2',
         selected ? 'bg-brand-soft/60' : 'hover:bg-canvas',
       )}
     >
