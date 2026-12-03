@@ -16,3 +16,8 @@
 ## Chưa commit của chủ dự án (không đụng)
 - `GLOSSARY.md`: dòng thừa `ccccc` ở đầu và định dạng lại bảng bằng prettier.
 - `permissions.decorator.ts`, `company.controller.ts`: chỉ thêm dòng trống. Có vẻ là rác, đề nghị bỏ bằng `git checkout`.
+
+## Bổ sung: ô "Hồ sơ" ở /manage/jobs (PR sau #212)
+- `PipelineCounts` ở chế độ gọn xếp tổng và các số theo giai đoạn trên một hàng (`group-data-[density=compact]/dt:*`), Dashboard không bị ảnh hưởng vì không có nhóm `dt`.
+- Đo 1440: phần lớn hàng 36 px. Còn hàng 40–41 px do nội dung dài: nhãn "Hết hạn nộp · đã ẩn khỏi trang" xuống 2 dòng, hoặc tiêu đề tin dài. Chưa ép một dòng vì sẽ nới cột hoặc cắt chữ.
+- Kiểm: tsc, lint, check:design đạt; vitest 388/388; visual.spec 3/3.

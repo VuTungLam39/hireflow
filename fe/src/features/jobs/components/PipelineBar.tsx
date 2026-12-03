@@ -30,7 +30,13 @@ export function PipelineCounts({ pipeline, total, jobId, className }: PipelineCo
   const totalText = total.toLocaleString('vi-VN')
 
   return (
-    <div className={cn('num text-right', className)}>
+    <div
+      className={cn(
+        'num text-right',
+        'group-data-[density=compact]/dt:flex group-data-[density=compact]/dt:items-baseline group-data-[density=compact]/dt:justify-end group-data-[density=compact]/dt:gap-2',
+        className,
+      )}
+    >
       <span className="sr-only">
         {`${totalText} hồ sơ: ${parts.map((s) => `${pipeline[s.key]} ${s.short}`).join(', ')}`}
       </span>
@@ -48,7 +54,7 @@ export function PipelineCounts({ pipeline, total, jobId, className }: PipelineCo
           <span className="text-ink font-semibold">{totalText}</span>
         )}
       </div>
-      <p aria-hidden className="type-caption mt-0.5">
+      <p aria-hidden className="type-caption mt-0.5 group-data-[density=compact]/dt:mt-0">
         {parts.map((s, i) => {
           const value = pipeline[s.key]
           const { status, tone } = STAGE[s.key]
