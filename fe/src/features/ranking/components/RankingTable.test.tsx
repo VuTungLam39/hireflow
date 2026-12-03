@@ -1,5 +1,5 @@
 import { render } from '@testing-library/react'
-import { createMemoryRouter, RouterProvider } from 'react-router'
+import { createMemoryRouter, MemoryRouter, RouterProvider } from 'react-router'
 import type { Requirement } from '@/features/jobs'
 import type { Ranked } from '../lib/score'
 import type { RankingInput } from '../types'
@@ -52,6 +52,39 @@ describe('RankingTable', () => {
 
   it(`render đủ mọi dòng khi bảng không quá ${VIRTUALIZE_FROM} dòng`, () => {
     expect(renderTable(VIRTUALIZE_FROM)).toBe(VIRTUALIZE_FROM)
+  })
+
+  // UI-19
+  it('đổi thứ tự khi dòng đang trượt thì trượt tiếp từ vị trí đang thấy', () => {
+    vi.spyOn(HTMLElement.prototype, 'offsetTop', 'get').mockImplementation(function (
+      this: HTMLElement,
+    ) {
+      return [...(this.parentElement?.children ?? [])].indexOf(this) * 50
+    })
+    const cancel = vi.fn()
+    const animate = vi.fn((_frames: Keyframe[]) => ({ playState: 'running', cancel }))
+    HTMLElement.prototype.animate = animate as unknown as HTMLElement['animate']
+    vi.stubGlobal(
+      'DOMMatrix',
+      class {
+        m42 = 20
+      },
+    )
+    const [a, b] = makeRows(2)
+    const table = (rows: (typeof a)[]) => (
+      <MemoryRouter>
+        <RankingTable rows={rows} requirements={requirements} savedRank={new Map()} />
+      </MemoryRouter>
+    )
+    const { rerender } = render(table([a, b]))
+    rerender(table([b, a]))
+    animate.mockClear()
+    rerender(table([a, b]))
+    expect(cancel).toHaveBeenCalledTimes(2)
+    // a: từ 50 về 0, đang lệch 20 → bắt đầu ở 70
+    expect(animate.mock.calls[0][0][0]).toEqual({ transform: 'translateY(70px)' })
+    delete (HTMLElement.prototype as Partial<HTMLElement>).animate
+    vi.unstubAllGlobals()
   })
 
   it(`chỉ render phần nhìn thấy khi bảng trên ${VIRTUALIZE_FROM} dòng`, () => {

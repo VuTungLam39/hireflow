@@ -107,6 +107,7 @@ function Row({
 function FlipBody(props: RankingTableProps) {
   const bodyRef = useRef<HTMLTableSectionElement>(null)
   const tops = useRef(new Map<string, number>())
+  const moves = useRef(new Map<string, Animation>())
   const order = props.rows.map((r) => r.item.id).join('|')
 
   useLayoutEffect(() => {
@@ -114,25 +115,24 @@ function FlipBody(props: RankingTableProps) {
     if (!body) return
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
     const next = new Map<string, number>()
-    const moved: HTMLElement[] = []
     for (const el of body.querySelectorAll<HTMLElement>('tr[data-key]')) {
       const key = el.dataset.key!
       const top = el.offsetTop
       next.set(key, top)
       const prev = tops.current.get(key)
-      if (!reduce && prev !== undefined && prev !== top) {
-        el.style.transition = 'none'
-        el.style.transform = `translateY(${prev - top}px)`
-        moved.push(el)
-      }
+      if (reduce || prev === undefined || prev === top) continue
+      // UI-19: cộng độ lệch của lượt trượt đang dở; WAAPI còn giữ được khi React dời node
+      const running = moves.current.get(key)
+      const offset =
+        running?.playState === 'running' ? new DOMMatrix(getComputedStyle(el).transform).m42 : 0
+      running?.cancel()
+      const move = el.animate?.(
+        [{ transform: `translateY(${prev + offset - top}px)` }, { transform: 'none' }],
+        { duration: MOVE_MS, easing: 'cubic-bezier(0.2, 0, 0, 1)' },
+      )
+      if (move) moves.current.set(key, move)
     }
     tops.current = next
-    if (!moved.length) return
-    void body.offsetHeight
-    for (const el of moved) {
-      el.style.transition = `transform ${MOVE_MS}ms cubic-bezier(0.2, 0, 0, 1)`
-      el.style.transform = ''
-    }
   }, [order])
 
   return (

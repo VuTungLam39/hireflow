@@ -146,6 +146,8 @@
   @keyframes marker-focus {
     from {
       background-color: var(--color-marker);
+      /* UI-18: viền thoáng qua, vì hai nền marker chỉ chênh 1,32:1 */
+      box-shadow: 0 0 0 2px var(--color-v2-marker-ink);
     }
   }
   @keyframes skeleton {
