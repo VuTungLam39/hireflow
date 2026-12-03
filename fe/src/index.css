@@ -337,6 +337,12 @@
 }
 
 /* Thang chữ – một họ chữ Be Vietnam Pro cho mọi vai trò */
+/* UI-20 · M-07: Sonner mặc định 0,4–0,5 s, hạ về trần 200 ms */
+[data-sonner-toast],
+[data-sonner-toast] > * {
+  transition-duration: var(--duration-slow) !important;
+}
+
 /* UI-09: mở rộng vùng bấm lên ≥44 px với con trỏ thô mà không đổi bố cục */
 @utility touch-target {
   @media (pointer: coarse) {

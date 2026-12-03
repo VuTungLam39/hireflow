@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import axe from 'axe-core'
 import { useState } from 'react'
 import { MemoryRouter } from 'react-router'
@@ -188,4 +188,33 @@ describe('DataTable sticky header inside a scroll box', () => {
       }
     },
   )
+})
+
+// UI-21
+describe('DataTable làm mới', () => {
+  afterEach(() => vi.useRealTimers())
+
+  it('chỉ mờ khi làm mới quá 200 ms', () => {
+    vi.useFakeTimers()
+    const view = (isFetching: boolean) => (
+      <MemoryRouter>
+        <DataTable
+          columns={columns}
+          data={[{ id: '1', name: 'Nguyễn An' }]}
+          rowKey={(r) => r.id}
+          isPending={false}
+          isError={false}
+          isFetching={isFetching}
+        />
+      </MemoryRouter>
+    )
+    const { rerender, container } = render(view(true))
+    const dimmed = () => container.querySelector('.opacity-70')
+    act(() => vi.advanceTimersByTime(199))
+    expect(dimmed()).toBeNull()
+    act(() => vi.advanceTimersByTime(1))
+    expect(dimmed()).not.toBeNull()
+    rerender(view(false))
+    expect(dimmed()).toBeNull()
+  })
 })
